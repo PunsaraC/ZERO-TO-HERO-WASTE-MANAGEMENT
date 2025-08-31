@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Zero2Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --accent-blue: #0ea5e9;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #374151;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        .hero {
+            background: linear-gradient(120deg, #d4f2e9 0%, #a8dadb 100%);
+            padding: 7rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://media.gettyimages.com/id/2167464076/photo/esg-environmental-social-governance-responsible-business-company.jpg?b=1&s=2048x2048&w=0&k=20&c=-vpoop817COT1QXGK-fH1S8DJtSsvBeCDGTGKNO0MdI=');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            color: #1f2937;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.35rem;
+            color: #4b5563;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            font-size: 2.75rem;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        .contact-card {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-green);
+            opacity: 0.2;
+            transition: all 0.5s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-card:hover::before {
+            transform: scale(15);
+            opacity: 0.05;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid #d1d5db;
+            background-color: #f9fafb;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-green);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .submit-btn {
+            background: var(--primary-green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: #4b5563;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        
+        .map-container {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a2e35 0%, #0f172a 100%);
+            color: #e5e7eb;
+            padding: 5rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-blue));
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .animate-delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .animate-delay-300 {
+            animation-delay: 0.3s;
+        }
+        
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 5rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-recycle logo-icon"></i>
+            Zero2Hero
+        </a>
+        
+        <div class="nav-links hidden md:flex items-center space-x-8">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html" class="active">Contact Us</a>
+            <a href="login.html" class="cta-button">Login</a>
+        </div>
+        
+        <button class="mobile-menu-btn text-gray-600 text-2xl md:hidden">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="animate-fade-in !text-white">Connect With Our Team</h1>
+                <p class="animate-fade-in animate-delay-100 !text-white">Have questions, suggestions, or partnership inquiries? Our team is ready to assist you on your journey to better waste management.</p>
+                <div class="mt-8 animate-fade-in animate-delay-200">
+                    <a href="#contact-form" class="cta-button inline-block mr-4">Send a Message</a>
+                    <a href="#locations" class="inline-block bg-white text-gray-800 px-6 py-3 rounded-full font-medium shadow hover:bg-gray-50 transition">Our Locations</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="contact-card animate-fade-in">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-headset text-3xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Support Center</h3>
+                            <p class="text-gray-600">Our dedicated team is available 24/7 to assist with any inquiries or issues.</p>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Phone</h4>
+                                <p>+94 112 345 678</p>
+                                <p class="text-sm text-gray-500 mt-1">Monday-Friday: 8am-8pm</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Email</h4>
+                                <p>support@zero2hero.com</p>
+                                <p class="text-sm text-gray-500 mt-1">Response within 1 business day</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">WhatsApp</h4>
+                                <p>+94 765 432 109</p>
+                                <p class="text-sm text-gray-500 mt-1">24/7 text support</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card animate-fade-in animate-delay-100" id="contact-form">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Send Us a Message</h3>
+                        <form action="#" method="POST" class="space-y-6">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Smith">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required placeholder="john@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+94 77 123 4567">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" name="department" required>
+                                    <option value="">Select a department</option>
+                                    <option value="support">Customer Support</option>
+                                    <option value="sales">Sales & Partnerships</option>
+                                    <option value="media">Media Inquiries</option>
+                                    <option value="careers">Careers</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" required placeholder="How can we help you?">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="submit-btn">
+                                    <i class="fas fa-paper-plane mr-2"></i>
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-card animate-fade-in animate-delay-200">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-map-marker-alt text-3xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Visit Our Office</h3>
+                            <p class="text-gray-600">Schedule an appointment to visit our headquarters in Colombo.</p>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Headquarters</h4>
+                                <p>123 Green Avenue</p>
+                                <p>Colombo 00500, Sri Lanka</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="far fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Business Hours</h4>
+                                <p>Monday-Friday: 9am-6pm</p>
+                                <p>Saturday: 10am-2pm</p>
+                                <p>Sunday: Closed</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Schedule a Visit</h4>
+                                <p>Call ahead to schedule a tour of our facilities and meet our team.</p>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">Connect With Us</h4>
+                            <div class="social-links flex justify-center space-x-3">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gray-50" id="locations">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Our Global Locations</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <div class="map-container animate-fade-in">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8418382029727!2d79.8660350147728!3d6.912630995000574!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae259020921768b%3A0x8f3c7e7f1e582e3!2sColombo!5e0!3m2!1sen!2slk!4v1628178123456!5m2!1sen!2slk" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="contact-card animate-fade-in">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-city text-green-600"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold">Colombo HQ</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">123 Green Avenue, Colombo 00500</p>
+                                <p class="mb-4"><i class="fas fa-phone text-green-600 mr-2"></i> +94 112 345 678</p>
+                                <p><i class="fas fa-envelope text-green-600 mr-2"></i> colombo@zero2hero.com</p>
+                            </div>
+                            
+                            <div class="contact-card animate-fade-in animate-delay-100">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-city text-green-600"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold">Kandy Office</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">456 Eco Street, Kandy 20000</p>
+                                <p class="mb-4"><i class="fas fa-phone text-green-600 mr-2"></i> +94 812 345 678</p>
+                                <p><i class="fas fa-envelope text-green-600 mr-2"></i> kandy@zero2hero.com</p>
+                            </div>
+                            
+                            <div class="contact-card animate-fade-in animate-delay-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-city text-green-600"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold">Galle Facility</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">789 Sustainability Road, Galle 80000</p>
+                                <p class="mb-4"><i class="fas fa-phone text-green-600 mr-2"></i> +94 912 345 678</p>
+                                <p><i class="fas fa-envelope text-green-600 mr-2"></i> galle@zero2hero.com</p>
+                            </div>
+                            
+                            <div class="contact-card animate-fade-in animate-delay-300">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-city text-green-600"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold">Jaffna Center</h3>
+                                </div>
+                                <p class="text-gray-600 mb-4">101 Recycling Hub, Jaffna 40000</p>
+                                <p class="mb-4"><i class="fas fa-phone text-green-600 mr-2"></i> +94 212 345 678</p>
+                                <p><i class="fas fa-envelope text-green-600 mr-2"></i> jaffna@zero2hero.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="max-w-3xl mx-auto">
+                    <div class="faq-item animate-fade-in">
+                        <div class="faq-question">
+                            <span>How quickly can I expect a response to my inquiry?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our customer support team typically responds within 24 hours during business days. For urgent matters, we recommend calling our support line directly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item animate-fade-in animate-delay-100">
+                        <div class="faq-question">
+                            <span>What are your business hours?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our main office hours are Monday to Friday, 9:00 AM to 6:00 PM (GMT+5:30). Our customer support team is available 24/7 for urgent issues.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item animate-fade-in animate-delay-200">
+                        <div class="faq-question">
+                            <span>Do you offer services for residential customers?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We offer residential waste management solutions in select areas. Contact our support team to check availability in your neighborhood.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item animate-fade-in animate-delay-300">
+                        <div class="faq-question">
+                            <span>How can I partner with Zero2Hero?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We're always looking for new partnerships! Please contact our business development team at partnerships@zero2hero.com with details about your organization and proposed collaboration.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item animate-fade-in animate-delay-400">
+                        <div class="faq-question">
+                            <span>Do you offer facility tours?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer guided tours of our facilities for educational institutions, business partners, and community groups. Please schedule at least two weeks in advance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gradient-to-r from-green-500 to-teal-600 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Waste Management?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Schedule a consultation with our experts to discover how Zero2Hero can help your community or business achieve sustainability goals.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contact-form" class="bg-white text-green-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg">Contact Us Now</a>
+                    <a href="tel:+94112345678" class="bg-transparent border-2 border-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-green-700 transition">
+                        <i class="fas fa-phone mr-2"></i>Call +94 112 345 678
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="footer-logo">Zero2Hero</div>
+                    <p class="text-gray-300 mb-6">Transforming waste management through innovation, technology, and community engagement.</p>
+                        <div class="social-links flex space-x-3">
+                        <a href="https://www.facebook.com/wastesl/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/intent/post?url=waste.lk&text=Check%20this%20out!"><i class="fab fa-twitter"></i></a>
+                        <a href="https://api.whatsapp.com/send/?text=Check+this+out%3A+waste.lk&type=custom_url&app_absent=0"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=waste.lk"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Quick Links</h4>
+                    <div class="footer-links flex flex-col space-y-3">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                
+               
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Contact Us</h4>
+                    <address class="text-gray-300 not-italic">
+                        <p class="mb-3"><i class="fas fa-map-marker-alt mr-3"></i> 123 Green Avenue, Colombo, Sri Lanka</p>
+                        <p class="mb-3"><i class="fas fa-phone mr-3"></i> +94 112 345 678</p>
+                        <p class="mb-3"><i class="fas fa-envelope mr-3"></i> info@zero2hero.com</p>
+                        <p><i class="fas fa-clock mr-3"></i> Mon-Fri: 9AM-6PM</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+                <p>© 2025 Zero2Hero Waste Management. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+                
+                const icon = question.querySelector('i');
+                if (faqItem.classList.contains('active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // Form validation
+        const contactForm = document.querySelector('form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const subject = document.getElementById('subject');
+            const message = document.getElementById('message');
+            
+            let isValid = true;
+            
+            if (!name.value.trim()) {
+                isValid = false;
+                name.style.borderColor = 'red';
+            } else {
+                name.style.borderColor = '#d1d5db';
+            }
+            
+            if (!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) {
+                isValid = false;
+                email.style.borderColor = 'red';
+            } else {
+                email.style.borderColor = '#d1d5db';
+            }
+            
+            if (!subject.value.trim()) {
+                isValid = false;
+                subject.style.borderColor = 'red';
+            } else {
+                subject.style.borderColor = '#d1d5db';
+            }
+            
+            if (!message.value.trim()) {
+                isValid = false;
+                message.style.borderColor = 'red';
+            } else {
+                message.style.borderColor = '#d1d5db';
+            }
+            
+            if (isValid) {
+                // Show success message
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            }
+        });
+        
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

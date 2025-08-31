@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Waste - Zero2Hero Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light grey background */
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: #374151; /* Default text color */
+            /* Background image styles from submit_garbage.html for consistency */
+            background-image: url('https://images.unsplash.com/photo-1542838186-07971764724b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Unsplash image of green waste bins */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            backdrop-filter: blur(2px) brightness(0.8);
+        }
+
+        .sidebar {
+            width: 280px; /* Wider sidebar */
+            background-color: #ffffff;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.08); /* Stronger shadow */
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem; /* More padding */
+            z-index: 10;
+            position: sticky;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header svg {
+            height: 45px; /* Larger logo */
+            width: 45px;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            border-radius: 0.75rem;
+            color: #4b5563;
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+
+        .sidebar-nav ul li a.active,
+        .sidebar-nav ul li a:hover {
+            background-color: #d1fae5; /* Lighter green for active/hover */
+            color: #059669; /* Darker green text */
+            transform: translateX(5px);
+        }
+        .sidebar-nav ul li a.active {
+             font-weight: 600;
+        }
+
+        .sidebar-nav ul li a svg {
+            margin-right: 1rem;
+            color: #6b7280;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .sidebar-nav ul li a.active svg,
+        .sidebar-nav ul li a:hover svg {
+            color: #059669;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-footer .user-profile {
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-footer .user-profile img {
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            margin-right: 0.75rem;
+            border: 2px solid #a7f3d0;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            backdrop-filter: brightness(0.9) blur(1px);
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Style for the header injected by JavaScript */
+        #header-placeholder > div {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1.25rem 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-body {
+            padding: 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .dashboard-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+        }
+
+        .dashboard-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .dashboard-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1.75rem;
+            border-bottom: 3px solid #d1fae5;
+            padding-bottom: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            color: #374151;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            background-color: #f9fafb;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background-color: #ffffff;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background-color: #10b981; /* Primary green */
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        .submit-button:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.5);
+        }
+
+        /* Styles for the new "Report Waste" sections */
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
+            background-color: #f9fafb;
+        }
+
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-area svg {
+            color: #9ca3af;
+            height: 4rem;
+            width: 4rem;
+            margin: 0 auto 1rem;
+        }
+
+        .verified-input {
+            background-color: #e0ffe0; /* Light green for verified inputs */
+            border-color: #10b981;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .verified-input:focus {
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        .recent-reports-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .recent-reports-table th,
+        .recent-reports-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .recent-reports-table th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+        }
+
+        .recent-reports-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .recent-reports-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        /* Responsive adjustments from submit_garbage.html for consistency */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 220px;
+                padding: 1rem;
+            }
+            .sidebar-header svg {
+                height: 35px;
+                width: 35px;
+            }
+            .sidebar-header h1 {
+                font-size: 1.1rem;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            .dashboard-section {
+                padding: 2rem;
+            }
+            .dashboard-section h3 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                background-attachment: scroll;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                border-bottom: 1px solid #e5e7eb;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 1.5rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .sidebar-header {
+                border-bottom: none;
+                padding-bottom: 0;
+                margin-bottom: 0;
+            }
+            .sidebar-header h1 {
+                display: none;
+            }
+            .sidebar-nav {
+                flex-grow: 1;
+                margin-left: 1rem;
+            }
+            .sidebar-nav ul {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            .sidebar-nav ul li {
+                margin-bottom: 0;
+                margin-right: 0.75rem;
+                flex-shrink: 0;
+            }
+            .sidebar-nav ul li a {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.9rem;
+                white-space: nowrap;
+            }
+            .sidebar-nav ul li a span {
+                display: inline;
+            }
+            .sidebar-nav ul li a svg {
+                margin-right: 0.5rem;
+                height: 20px;
+                width: 20px;
+            }
+            .sidebar-footer {
+                display: none;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+            #header-placeholder > div {
+                margin-bottom: 1rem;
+                padding: 1rem 1.25rem;
+            }
+            .dashboard-section {
+                padding: 1.5rem;
+                border-radius: 1rem;
+            }
+            .dashboard-section h3 {
+                font-size: 1.75rem;
+                margin-bottom: 1.25rem;
+            }
+            .form-group {
+                margin-bottom: 1.25rem;
+            }
+            .form-group label {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.75rem;
+                border-radius: 0.5rem;
+            }
+            .submit-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0.75rem;
+            }
+            .dashboard-section {
+                padding: 1rem;
+            }
+            .dashboard-section h3 {
+                font-size: 1.5rem;
+            }
+            .location-details .grid {
+                grid-template-columns: 1fr; /* Stack location details on very small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="#10b981"/>
+                <path d="M12 4.79L19.29 8.6L12 12.41L4.71 8.6L12 4.79Z" fill="#059669"/>
+                <path d="M12 13.59L19.29 9.78L22 11.2L12 16.2L2 11.2L4.71 9.78L12 13.59Z" fill="#047857"/>
+                <path d="M12 17.41L19.29 13.6L22 15L12 20L2 15L4.71 13.6L12 17.41Z" fill="#065f46"/>
+            </svg>
+            <h1 class="text-2xl font-bold text-gray-800 poppins-font">Zero2Hero</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="collection_schedules.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Collection Schedules</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="feedback.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1-8v6m-4 2h8m-8 4v2m-6 0h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Give Feedback</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reward_points.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.592 1L21 12m-2.208 9.208a12.004 12.004 0 01-17.584 0M5.132 5.132a12.004 12.004 0 0117.584 0"/>
+                        </svg>
+                        <span>Reward Points</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="collector_information.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h2a2 2 0 002-2V7a2 2 0 00-2-2h-3L13 3H8L6 5H3a2 2 0 00-2 2v11a2 2 0 002 2h2m14 0h-2M5 20h2m0 0h10M9 14h6m-3-3v6m-3-3h6M7 10h.01M17 10h.01"/>
+                        </svg>
+                        <span>Collector Info</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="user_nortification.html">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M15 17l-3 3m0 0l-3-3m3 3V3"/>
+                       </svg>
+                        <span>Notifications</span>
+                    </a>
+                </li>
+                 <li>
+                    <a href="vehicle_tracking.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.447 2.224A1 1 0 0021 18.382V7.618a1 1 0 00-.447-.894L15 4m0 13V4"/>
+                        </svg>
+                        <span>Vehicle Tracking</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <img src="https://placehold.co/40x40/d1fae5/065f46?text=N" alt="User Avatar" class="ring-2 ring-emerald-200">
+                <span id="loggedInUserName" class="font-semibold text-gray-700">Nimal</span>
+            </div>
+            <a href="login.html" class="text-gray-500 hover:text-red-500 transition duration-200" title="Logout">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div id="header-placeholder"></div>
+
+        <div class="dashboard-body">
+            <section id="report-waste" class="dashboard-section">
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 poppins-font">Report Waste</h3>
+                <form class="space-y-7 p-7 bg-white rounded-xl shadow-lg border border-gray-100">
+                    <div class="form-group">
+                        <label class="text-xl font-semibold text-gray-700">Upload Waste Image</label>
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="wasteImage" name="wasteImage" accept="image/png, image/jpeg, image/gif">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v6"/>
+                            </svg>
+                            <p class="text-gray-600">Upload a file or drag and drop</p>
+                            <p class="text-sm text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                            <img id="imagePreview" class="mt-4 mx-auto max-h-48 hidden" src="#" alt="Image Preview">
+                        </div>
+                    </div>
+
+                    <button type="button" id="verifyWasteButton" class="submit-button w-full py-3 text-lg rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                        Verify Waste
+                    </button>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-7">
+                        <div class="form-group">
+                            <label for="location" class="text-xl font-semibold text-gray-700">Location</label>
+                            <input type="text" id="location" name="location" placeholder="Enter waste location" required
+                                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 bg-gray-50 text-gray-800">
+                             <p id="geolocationStatus" class="text-sm text-gray-500 mt-2 hidden"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="wasteTypeVerified" class="text-xl font-semibold text-gray-700">Waste Type</label>
+                            <input type="text" id="wasteTypeVerified" name="wasteTypeVerified" placeholder="Verified waste type" readonly
+                                   class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-600 verified-input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estimatedAmountVerified" class="text-xl font-semibold text-gray-700">Estimated Amount</label>
+                        <input type="text" id="estimatedAmountVerified" name="estimatedAmountVerified" placeholder="Verified amount" readonly
+                               class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-600 verified-input">
+                    </div>
+
+                    <div class="location-details mt-8">
+                        <h4 class="text-xl font-semibold text-gray-700 mb-4">Collector Information (Based on your location)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label for="collectorDistance" class="text-xl font-semibold text-gray-700">Distance to Collector</label>
+                                <input type="text" id="collectorDistance" name="collectorDistance" placeholder="Calculating..." readonly
+                                       class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-600">
+                            </div>
+                            <div class="form-group">
+                                <label for="collectorTime" class="text-xl font-semibold text-gray-700">Estimated Arrival Time</label>
+                                <input type="text" id="collectorTime" name="collectorTime" placeholder="Calculating..." readonly
+                                       class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-600">
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2">Collector information is an estimate. Actual times may vary.</p>
+                    </div>
+
+                    <button type="submit" class="submit-button w-full py-3 text-lg rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition duration-300 ease-in-out mt-8">
+                        Submit Report
+                    </button>
+                </form>
+            </section>
+
+            <section id="recent-reports" class="dashboard-section mt-8">
+                <h3 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 poppins-font">Recent Reports</h3>
+                <div class="overflow-x-auto">
+                    <table class="recent-reports-table">
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentReportsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to load the header (as in your original code)
+            function loadHeader() {
+                fetch('header.html')
+                    .then(response => response.text())
+                    .then(html => {
+                        document.getElementById('header-placeholder').innerHTML = html;
+                        // Be cautious: If header.html contains script tags, they might not execute when injected this way.
+                        // It's generally better to have separate JS files for specific functionalities.
+                    })
+                    .catch(error => console.error('Error loading header:', error));
+            }
+            loadHeader();
+
+            // Function to set active sidebar link
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            function setActiveLink() {
+                const currentPath = window.location.pathname.split('/').pop();
+                sidebarLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPath) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            setActiveLink();
+
+            // Set logged-in user name
+            const loggedInUserName = document.getElementById('loggedInUserName');
+            const userName = localStorage.getItem('userName');
+            if (loggedInUserName && userName) {
+                loggedInUserName.textContent = userName;
+            } else if (loggedInUserName) {
+                loggedInUserName.textContent = 'Guest';
+            }
+
+            // --- Waste Image Upload and AI Simulation ---
+            const uploadArea = document.getElementById('uploadArea');
+            const wasteImageInput = document.getElementById('wasteImage');
+            const imagePreview = document.getElementById('imagePreview');
+            const verifyWasteButton = document.getElementById('verifyWasteButton');
+            const wasteTypeVerifiedInput = document.getElementById('wasteTypeVerified');
+            const estimatedAmountVerifiedInput = document.getElementById('estimatedAmountVerified');
+
+            uploadArea.addEventListener('click', () => wasteImageInput.click());
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('border-blue-500', 'bg-blue-50');
+            });
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+            });
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    wasteImageInput.files = files;
+                    handleImageUpload();
+                }
+            });
+
+            wasteImageInput.addEventListener('change', handleImageUpload);
+
+            function handleImageUpload() {
+                const file = wasteImageInput.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreview.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                        verifyWasteButton.removeAttribute('disabled'); // Enable verify button
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.classList.add('hidden');
+                    imagePreview.src = '#';
+                    verifyWasteButton.setAttribute('disabled', 'true'); // Disable verify button
+                }
+            }
+
+            verifyWasteButton.addEventListener('click', function() {
+                if (wasteImageInput.files.length > 0) {
+                    // Simulate AI processing
+                    wasteTypeVerifiedInput.value = 'Analyzing...';
+                    estimatedAmountVerifiedInput.value = 'Analyzing...';
+
+                    setTimeout(() => {
+                        // In a real application, you would send the image to an AI backend here
+                        // and receive the actual waste type and estimated amount.
+                        // For demonstration, we'll use predefined values based on the image example.
+                        const simulatedWasteType = 'Plastic'; // Example: From the image provided
+                        const simulatedEstimatedAmount = 'Approximately 10-15 kg'; // Example: From the image provided
+
+                        wasteTypeVerifiedInput.value = simulatedWasteType;
+                        estimatedAmountVerifiedInput.value = simulatedEstimatedAmount;
+                        wasteTypeVerifiedInput.classList.add('verified-input');
+                        estimatedAmountVerifiedInput.classList.add('verified-input');
+                    }, 2000); // Simulate a 2-second delay for AI processing
+                } else {
+                    alert('Please upload an image first.');
+                }
+            });
+
+            // --- Google Maps Integration Simulation (Geolocation and Distance/Time) ---
+            const locationInput = document.getElementById('location');
+            const geolocationStatus = document.getElementById('geolocationStatus');
+            const collectorDistanceInput = document.getElementById('collectorDistance');
+            const collectorTimeInput = document.getElementById('collectorTime');
+
+            // Get user's current location
+            if (navigator.geolocation) {
+                geolocationStatus.classList.remove('hidden');
+                geolocationStatus.textContent = 'Getting your current location...';
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lon = position.coords.longitude;
+                        geolocationStatus.textContent = `Location found: Lat ${lat.toFixed(4)}, Lon ${lon.toFixed(4)}`;
+
+                        // Reverse Geocoding (simulated or using a public API if available without key issues)
+                        // For a real application, you'd use Google Geocoding API here.
+                        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                // Prefer address components if available, otherwise lat/lon
+                                const addressParts = [
+                                    data.address.house_number,
+                                    data.address.road,
+                                    data.address.suburb,
+                                    data.address.city || data.address.town || data.address.village,
+                                    data.address.country
+                                ].filter(Boolean); // Filter out undefined/null
+                                const displayAddress = addressParts.length > 0 ? addressParts.join(', ') : `Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`;
+                                locationInput.value = displayAddress;
+                                geolocationStatus.textContent = `Your current location: ${displayAddress}`;
+                            })
+                            .catch(error => {
+                                console.error('Error fetching address:', error);
+                                locationInput.value = `Lat: ${lat.toFixed(4)}, Lon: ${lon.toFixed(4)}`;
+                                geolocationStatus.textContent = 'Could not get detailed address.';
+                            });
+
+                        // Simulate fetching collector distance and time using a hypothetical collector location
+                        // The prompt mentions Talagala, Western Province, Sri Lanka as the current location.
+                        // For a demo, let's assume a collector is 5-10km away.
+                        setTimeout(() => {
+                            collectorDistanceInput.value = '7.5 km'; // Example distance
+                            collectorTimeInput.value = '25-30 mins'; // Example time
+                        }, 1500); // Simulate network delay
+                    },
+                    (error) => {
+                        console.error('Error getting geolocation:', error);
+                        geolocationStatus.textContent = 'Could not get your location. Please enter manually.';
+                        // User denied or location not available, allow manual input
+                        locationInput.removeAttribute('readonly');
+                        locationInput.focus();
+                    },
+                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+                );
+            } else {
+                geolocationStatus.textContent = 'Geolocation is not supported by your browser. Please enter your location manually.';
+                locationInput.removeAttribute('readonly');
+                locationInput.focus();
+            }
+
+            // --- Recent Reports Table Logic ---
+            const recentReportsTableBody = document.getElementById('recentReportsTableBody');
+            const REPORTS_STORAGE_KEY = 'zero2hero_recent_reports';
+
+            // Function to add a single report row to the table
+            function addReportRow(report) {
+                const row = recentReportsTableBody.insertRow(0); // Add to top
+                row.insertCell(0).textContent = report.location;
+                row.insertCell(1).textContent = report.wasteType;
+                row.insertCell(2).textContent = report.estimatedAmount;
+                row.insertCell(3).textContent = report.date;
+            }
+
+            // Function to load reports from localStorage and display them
+            function loadReports() {
+                const storedReports = JSON.parse(localStorage.getItem(REPORTS_STORAGE_KEY) || '[]');
+                // Add default data from the image example if no stored reports exist
+                if (storedReports.length === 0) {
+                    const defaultReports = [
+                        { location: 'ELLA', wasteType: 'Organic', estimatedAmount: 'Approximately 1 kg', date: '2025-06-21' },
+                        { location: 'ELLA', wasteType: 'Plastic', estimatedAmount: 'Approximately 10-15 kg', date: '2025-06-15' },
+                        { location: 'MATALE', wasteType: 'Plastic', estimatedAmount: 'Approximately 15 kg', date: '2025-06-15' },
+                        { location: 'Bentota', wasteType: 'Organic waste', estimatedAmount: 'Approximately 2 kg', date: '2025-06-14' },
+                        { location: 'Jaffna', wasteType: 'Organic waste', estimatedAmount: 'Approximately 2 kg', date: '2025-06-14' },
+                        { location: 'Colombo', wasteType: 'Plastic', estimatedAmount: 'Approximately 10 kg', date: '2025-06-14' }
+                    ];
+                    // Store default reports and then load them
+                    localStorage.setItem(REPORTS_STORAGE_KEY, JSON.stringify(defaultReports));
+                     storedReports.push(...defaultReports);
+                }
+
+                // Clear existing rows before adding
+                recentReportsTableBody.innerHTML = '';
+                storedReports.forEach(report => addReportRow(report));
+            }
+
+            // --- Form Submission (Client-side validation and placeholder for server interaction) ---
+            const reportForm = document.querySelector('#report-waste form');
+            reportForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission
+
+                // Basic validation
+                if (!wasteImageInput.files[0]) {
+                    alert('Please upload a waste image.');
+                    return;
+                }
+                if (!locationInput.value.trim()) {
+                    alert('Please enter your location.');
+                    return;
+                }
+                if (!wasteTypeVerifiedInput.value || wasteTypeVerifiedInput.value === 'Analyzing...') {
+                    alert('Please verify the waste type by clicking "Verify Waste" after uploading an image.');
+                    return;
+                }
+                if (!estimatedAmountVerifiedInput.value || estimatedAmountVerifiedInput.value === 'Analyzing...') {
+                    alert('Please verify the estimated amount by clicking "Verify Waste" after uploading an image.');
+                    return;
+                }
+
+                // Collect form data for submission and display
+                const newReport = {
+                    location: locationInput.value,
+                    wasteType: wasteTypeVerifiedInput.value,
+                    estimatedAmount: estimatedAmountVerifiedInput.value,
+                    date: new Date().toISOString().slice(0, 10) // Current date YYYY-MM-DD
+                };
+
+                // Simulate sending data to a backend
+                console.log('Submitting Report...');
+                console.log('Waste Data:', newReport);
+
+                alert('Waste report submitted successfully! (This is a simulation)');
+
+                // Add the new report to localStorage
+                const storedReports = JSON.parse(localStorage.getItem(REPORTS_STORAGE_KEY) || '[]');
+                storedReports.unshift(newReport); // Add to the beginning of the array
+                localStorage.setItem(REPORTS_STORAGE_KEY, JSON.stringify(storedReports));
+
+                // Refresh the recent reports table
+                loadReports();
+
+                // Clear the form after submission
+                reportForm.reset();
+                imagePreview.classList.add('hidden');
+                imagePreview.src = '#'; // Clear image preview
+                wasteTypeVerifiedInput.value = '';
+                estimatedAmountVerifiedInput.value = '';
+                wasteTypeVerifiedInput.classList.remove('verified-input');
+                estimatedAmountVerifiedInput.classList.remove('verified-input');
+                verifyWasteButton.setAttribute('disabled', 'true'); // Disable verify button again
+                collectorDistanceInput.value = 'Calculating...';
+                collectorTimeInput.value = 'Calculating...';
+                // Re-trigger geolocation for the next report if needed
+                if (navigator.geolocation) {
+                     geolocationStatus.textContent = 'Getting your current location...';
+                }
+            });
+
+            // Initial load of reports when the page loads
+            loadReports();
+        });
+    </script>
+</body>
+</html>

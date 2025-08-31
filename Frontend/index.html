@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero - Advanced Waste Management Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom CSS Variables */
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --light-blue-bg: #e0f2f7;
+            --active-text-blue: #007bff;
+            --accent-blue: #3b82f6;
+            --accent-yellow: #f59e0b;
+            --accent-purple: #8b5cf6;
+        }
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #374151;
+            overflow-x: hidden;
+        }
+        /* Header styles */
+        .header {
+            background-color: #ffffff;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo-icon {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+        .nav-links a {
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+        }
+        .cta-button {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .cta-button:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        }
+        .hero {
+            background: linear-gradient(120deg, #d4f2e9, #a8dadb, #8ecae6);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://img.freepik.com/premium-photo/environmentally-conscious-person-carefully-sorting-household-recyclables-into-separate-bins_994764-161859.jpg') no-repeat center center;
+            background-size: cover;
+            opacity:1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: #4b5563;
+            margin: 1rem auto 2rem;
+        }
+        .features-section {
+            padding: 5rem 2rem;
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+        .section-subtitle {
+            font-size: 1.25rem;
+            text-align: center;
+            max-width: 700px;
+            margin: -2rem auto 4rem;
+            color: #4b5563;
+        }
+        .feature-card {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .feature-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+        }
+        .stats-section {
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            padding: 4rem 2rem;
+            color: white;
+            text-align: center;
+        }
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .testimonials-section {
+            padding: 5rem 2rem;
+            background-color: #f0fdfa;
+        }
+        .testimonial-card {
+            background-color: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            font-family: serif;
+            color: var(--primary-green);
+            opacity: 0.2;
+            line-height: 1;
+        }
+        .client-info {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        .pricing-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #f0fdfa, #ffffff);
+        }
+        .pricing-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            background-color: white;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        .pricing-header {
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        .pricing-basic .pricing-header {
+            background: linear-gradient(to right, #10b981, #22c55e);
+        }
+        .pricing-pro .pricing-header {
+            background: linear-gradient(to right, #3b82f6, #60a5fa);
+        }
+        .pricing-enterprise .pricing-header {
+            background: linear-gradient(to right, #8b5cf6, #a78bfa);
+        }
+        .pricing-features {
+            padding: 2rem;
+        }
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        .price {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+        .community-section {
+            background: linear-gradient(to right, #d4f2e9, #a8dadb);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+        .app-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .app-screenshot {
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            max-width: 300px;
+        }
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .app-badge {
+            background: #1f2937;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        .app-badge:hover {
+            transform: translateY(-5px);
+        }
+        .footer {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-links h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-green);
+        }
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        .footer-links a {
+            color: #9ca3af;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .social-icons a:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        /* New styles for dynamic header */
+        .header-logged-in {
+            display: flex;
+            align-items: center;
+        }
+        .header-logged-in p {
+            margin-right: 1rem;
+            font-weight: 500;
+        }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown-button, .notification-button {
+            background-color: #f3f4f6;
+            padding: 0.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .dropdown-button:hover, .notification-button:hover {
+            background-color: #e5e7eb;
+        }
+        .dropdown-content, .notification-content {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-width: 150px;
+            z-index: 1001;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .dropdown-content a, .notification-content a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #4b5563;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            border-radius: 0.25rem;
+        }
+        .dropdown-content a:hover, .notification-content a:hover {
+            background-color: #f3f4f6;
+        }
+        .notification-content {
+            right: 0;
+            min-width: 250px;
+        }
+        .notification-item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        .notification-item h4 {
+            font-weight: 600;
+            margin: 0;
+        }
+        .notification-item p {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin: 0.25rem 0 0;
+        }
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #4b5563;
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                background: white;
+                width: 80%;
+                height: calc(100vh - 80px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .nav-links a {
+                padding: 1rem 0;
+                font-size: 1.1rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .app-showcase {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-recycle logo-icon"></i>
+            Zero2Hero
+        </a>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links flex items-center space-x-6">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html" id="login-or-profile" class="cta-button">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content ">
+                <h1 class="!text-white">Revolutionize Waste Management</h1>
+<p class="!text-white">
+    Our intelligent platform helps communities achieve sustainable waste management through smart collection, recycling rewards, and real-time tracking.
+</p>
+
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <a href="learn.html" class="cta-button">
+                        <i class="fas fa-circle"></i> Learn more
+                    </a>
+                    <a href="signup_user.html" class="cta-button bg-white text-green-600 border-2 border-green-600 hover:bg-green-50">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container mx-auto grid md:grid-cols-4 gap-6">
+                <div class="stat-card">
+                    <div class="stat-number">2,500+</div>
+                    <p>Communities Transformed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <p>Reduction in Overflow</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1.2M</div>
+                    <p>Tons Diverted from Landfills</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <p>Customer Satisfaction</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2 class="section-title">Our Smart Solutions</h2>
+            <p class="section-subtitle">AI-powered waste management solutions designed for cities, businesses, and communities</p>
+            
+            <div class="container mx-auto grid md:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Scheduling</h3>
+                    <p>Smart routing algorithms optimize collection routes, reduce fuel consumption by up to 30%, and ensure timely pickups.</p>
+                    <div class="mt-6">
+                        <canvas id="routeChart" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Community Rewards</h3>
+                    <p>Incentivize residents and collectors for responsible waste disposal with our gamified reward system and digital tokens.</p>
+                    <div class="mt-6">
+                        <canvas id="rewardsChart" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor waste collection vehicles live and get instant notifications on pickup schedules and delays.</p>
+                    <div class="mt-6">
+                        <canvas id="trackingChart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-subtitle">Hear from communities that transformed their waste management</p>
+            
+            <div class="container mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <p>"Zero2Hero helped us reduce our waste management costs by 40% while increasing recycling rates. The AI optimization is truly revolutionary."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">MJ</div>
+                        <div>
+                            <h4 class="font-bold">Maria Johnson</h4>
+                            <p class="text-gray-600">Sustainability Director, GreenCity</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Our residents love the reward system! Recycling participation increased by 65% in just 3 months. This platform is changing behaviors for the better."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">DR</div>
+                        <div>
+                            <h4 class="font-bold">David Rodriguez</h4>
+                            <p class="text-gray-600">City Manager, EcoVille</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The real-time tracking and predictive analytics have eliminated missed pickups. Our operations are smoother and more efficient than ever before."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">SK</div>
+                        <div>
+                            <h4 class="font-bold">Sarah Kim</h4>
+                            <p class="text-gray-600">Operations Director, CleanTown Inc</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="community-section">
+            <h2 class="section-title">Join Our Community</h2>
+            <p class="section-subtitle">Download our app to participate in sustainable waste management</p>
+            
+            <div class="app-showcase">
+                <img src="https://static.vecteezy.com/system/resources/previews/022/365/773/original/waste-management-icon-style-vector.jpg" alt="App screenshot" class="app-screenshot">
+                <div class="text-left">
+                    <h3 class="text-2xl font-bold mb-4">Zero2Hero Mobile App</h3>
+                    <ul class="space-y-3 text-lg">
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Track your recycling impact</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Earn rewards for sustainable habits</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Receive collection reminders</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Find recycling centers nearby</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Participate in community challenges</li>
+                    </ul>
+                    
+                    <div class="app-badges">
+                        <a href="#" class="app-badge">
+                            <i class="fab fa-apple fa-2x"></i>
+                            <div class="text-left">
+                                <div class="text-xs">Download on the</div>
+                                <div class="font-bold">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="app-badge">
+                            <i class="fab fa-google-play fa-2x"></i>
+                            <div class="text-left">
+                                <div class="text-xs">GET IT ON</div>
+                                <div class="font-bold">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container mx-auto">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-recycle"></i>
+                        Zero2Hero
+                    </div>
+                    <p class="text-gray-400 mb-4">Transforming waste management through AI innovation and community engagement.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/wastesl/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/intent/post?url=waste.lk&text=Check%20this%20out!"><i class="fab fa-twitter"></i></a>
+                        <a href="https://api.whatsapp.com/send/?text=Check+this+out%3A+waste.lk&type=custom_url&app_absent=0"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=waste.lk"><i class="fab fa-linkedin-in"></i></a>
+                       
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <div class="footer-links flex flex-col space-y-3">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                
+                
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><a href="contact.html"><i class="fas fa-map-marker-alt"></i> 123 Eco-Street, Colombo, Sri Lanka</a></li>
+                        <li><a href="tel:+11234567890"><i class="fas fa-phone"></i> +94 11 234 5678</a></li>
+                        <li><a href="mailto:info@zero2hero.com"><i class="fas fa-envelope"></i> info@zero2hero.com</a></li>
+                        <li><a href="contact.html"><i class="fas fa-headset"></i> Support Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2025 Zero2Hero Waste Management. All rights reserved. | 
+                <a href="#" class="text-gray-400 hover:text-green-500">Privacy Policy</a> | 
+                <a href="#" class="text-gray-400 hover:text-green-500">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Login simulation
+            const loginOrProfileLink = document.getElementById('login-or-profile');
+            const navLinksContainer = document.querySelector('.nav-links');
+
+            function updateLoginStatus(isLoggedIn, userName, userEmail) {
+                if (isLoggedIn) {
+                    loginOrProfileLink.remove();
+                    
+                    const loggedInHtml = `
+                        <div class="header-logged-in flex items-center space-x-4">
+                            <div class="relative dropdown">
+                                <button class="notification-button">
+                                    <i class="fas fa-bell"></i>
+                                </button>
+                                <div class="hidden notification-content absolute right-0 mt-2 w-72 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+                                    <div class="py-1">
+                                        <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b">Notifications</div>
+                                        <a href="user_nortification.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                            <p class="font-medium text-green-600">Your points were updated!</p>
+                                            <p class="text-gray-500">You earned 50 points for correct recycling.</p>
+                                        </a>
+                                        <a href="user_nortification.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                            <p class="font-medium text-blue-600">Schedule Change</p>
+                                            <p class="text-gray-500">Tomorrow's pickup is delayed by 1 hour.</p>
+                                        </a>
+                                        <a href="user_nortification.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 text-center border-t">
+                                            View all notifications
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="relative dropdown">
+                                <button class="dropdown-button flex items-center space-x-2">
+                                    <span class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center font-bold">
+                                        ${userName ? userName.charAt(0) : 'U'}
+                                    </span>
+                                    <span class="hidden md:inline-block">${userName || 'User'}</span>
+                                </button>
+                                <div class="hidden dropdown-content absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
+                                    <div class="py-1">
+                                        <div class="px-4 py-2 text-sm text-gray-700 border-b">
+                                            <p class="font-medium">${userName || 'User'}</p>
+                                            <p class="text-gray-500 text-xs truncate">${userEmail || 'user@example.com'}</p>
+                                        </div>
+                                        <a href="user_dashboard.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Dashboard</a>
+                                        <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100" id="logout-button">Logout</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    navLinksContainer.innerHTML += loggedInHtml;
+
+                    // Add event listeners for the new elements
+                    const dropdownButton = document.querySelector('.dropdown-button');
+                    const dropdownContent = document.querySelector('.dropdown-content');
+                    const notificationButton = document.querySelector('.notification-button');
+                    const notificationContent = document.querySelector('.notification-content');
+                    const logoutButton = document.getElementById('logout-button');
+
+                    if (dropdownButton) {
+                        dropdownButton.addEventListener('click', function(event) {
+                            event.stopPropagation();
+                            dropdownContent.classList.toggle('hidden');
+                            notificationContent.classList.add('hidden');
+                        });
+                    }
+
+                    if (notificationButton) {
+                        notificationButton.addEventListener('click', function(event) {
+                            event.stopPropagation();
+                            notificationContent.classList.toggle('hidden');
+                            dropdownContent.classList.add('hidden');
+                        });
+                    }
+
+                    if (logoutButton) {
+                        logoutButton.addEventListener('click', function(event) {
+                            event.preventDefault();
+                            if (confirm('Are you sure you want to log out?')) {
+                                localStorage.removeItem('isLoggedIn');
+                                localStorage.removeItem('userName');
+                                localStorage.removeItem('userEmail');
+                                window.location.href = 'index.html';
+                            }
+                        });
+                    }
+                }
+            }
+
+            // Charts
+            // Route Optimization Chart
+            const routeCtx = document.getElementById('routeChart').getContext('2d');
+            new Chart(routeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Before', 'After'],
+                    datasets: [{
+                        label: 'Miles Driven',
+                        data: [125, 85],
+                        backgroundColor: ['#10b981', '#3b82f6'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Route Efficiency Improvement',
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Rewards Chart
+            const rewardsCtx = document.getElementById('rewardsChart').getContext('2d');
+            new Chart(rewardsCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Recycling Participation',
+                        data: [35, 48, 62, 75, 82, 91],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Recycling Growth with Rewards',
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Tracking Chart
+            const trackingCtx = document.getElementById('trackingChart').getContext('2d');
+            new Chart(trackingCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['On Time', 'Delayed', 'Missed'],
+                    datasets: [{
+                        data: [92, 6, 2],
+                        backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Collection Performance',
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Initial check for login status on page load
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            updateLoginStatus(isLoggedIn, userName, userEmail);
+        });
+    </script>
+</body>
+</html>

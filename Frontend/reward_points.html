@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward Points - Zero2Hero Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #10B981; /* Emerald-500 */
+            --dark-green: #047857;   /* Emerald-700 */
+            --light-green: #D1FAE5;  /* Emerald-100 */
+            --bg-light: #f8fafc;     /* Blue Gray-50 */
+            --text-dark: #1f2937;    /* Gray-800 */
+            --text-medium: #4b5563;  /* Gray-600 */
+            --border-light: #e5e7eb; /* Gray-200 */
+            --accent-blue: #3b82f6;  /* Blue-500 */
+            --accent-light-blue: #eff6ff; /* Blue-50 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-medium);
+        }
+
+        .poppins-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            transition: width 0.3s ease-in-out;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .sidebar-header svg {
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            color: var(--text-medium);
+            font-weight: 500;
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.2s ease;
+        }
+
+        .sidebar-nav ul li a.active,
+        .sidebar-nav ul li a:hover {
+            background-color: var(--light-green);
+            color: var(--dark-green);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-nav ul li a.active svg,
+        .sidebar-nav ul li a:hover svg {
+            stroke: var(--dark-green);
+        }
+
+        .sidebar-nav ul li a svg {
+            margin-right: 1rem;
+            height: 24px;
+            width: 24px;
+            stroke: var(--text-medium);
+            transition: stroke 0.2s ease-in-out;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-footer .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sidebar-footer .user-profile img {
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border: 2px solid var(--primary-green);
+        }
+
+        .sidebar-footer .user-profile span {
+            font-weight: 600;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-footer a svg {
+            stroke: var(--text-medium);
+            transition: stroke 0.2s ease-in-out, transform 0.2s ease;
+        }
+
+        .sidebar-footer a:hover svg {
+            stroke: #EF4444; /* Red for logout hover */
+            transform: translateX(3px);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .dashboard-body {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .dashboard-section {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+            line-height: 1.2;
+        }
+
+        /* Reward Points specific styles */
+        .points-summary {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2.5rem; /* More padding */
+            background-color: var(--accent-light-blue); /* Light blue background */
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Subtle shadow */
+            border: 1px solid var(--accent-blue); /* Blue border */
+            position: relative; /* For the coin icon */
+            overflow: hidden; /* For background pattern */
+        }
+
+        .points-summary::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .points-summary::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+
+        .points-summary .total-points {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5rem; /* Even larger for impact */
+            font-weight: 800; /* Extra bold */
+            color: var(--primary-green); /* Primary green color */
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem; /* Space between icon and text */
+        }
+
+        .points-summary .total-points svg {
+            width: 70px; /* Larger icon */
+            height: 70px;
+            fill: var(--primary-green);
+        }
+
+        .points-summary .label {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .points-history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 1.25rem 1.5rem; /* More padding */
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); /* Slightly more pronounced shadow */
+            border: 1px solid var(--border-light);
+            margin-bottom: 1rem; /* Consistent spacing */
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .points-history-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .points-history-item .description {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .points-history-item .points {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 1.25rem;
+        }
+
+        .button-primary {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 1rem 2.5rem; /* Larger button */
+            border-radius: 9999px; /* Fully rounded/pill shape */
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease, box-shadow 0.2s ease-in-out;
+            margin-top: 2.5rem; /* More spacing */
+            display: inline-flex; /* Use flex for potential icon */
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1.25rem; /* Larger font */
+            letter-spacing: 0.05em;
+        }
+
+        .button-primary:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.4); /* Enhanced shadow */
+        }
+        
+        .button-primary svg {
+            width: 28px; /* Icon size for button */
+            height: 28px;
+            fill: white;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 1rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+            }
+
+            .sidebar-header {
+                padding-bottom: 0;
+                border-bottom: none;
+                margin-bottom: 0;
+            }
+
+            .sidebar-header h1 {
+                display: none;
+            }
+
+            .sidebar-nav {
+                display: none;
+            }
+
+            .sidebar-footer {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none;
+            }
+            
+            .sidebar-footer .user-profile span {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+                margin-top: 80px; /* Offset for fixed header/sidebar */
+            }
+
+            .dashboard-section {
+                padding: 1.5rem;
+            }
+
+            .dashboard-section h3 {
+                font-size: 2rem;
+                margin-bottom: 1.25rem;
+                padding-bottom: 0.5rem;
+            }
+
+            .points-summary {
+                padding: 1.5rem;
+            }
+
+            .points-summary .total-points {
+                font-size: 4rem; /* Adjust font size for mobile */
+                gap: 0.75rem;
+            }
+            .points-summary .total-points svg {
+                width: 50px;
+                height: 50px;
+            }
+
+            .points-summary .label {
+                font-size: 1.2rem;
+            }
+
+            .points-history-item {
+                padding: 1rem 1.25rem;
+            }
+            .points-history-item .description {
+                font-size: 1rem;
+            }
+            .points-history-item .points {
+                font-size: 1.15rem;
+            }
+
+            .button-primary {
+                padding: 0.85rem 1.8rem;
+                font-size: 1.1rem;
+                margin-top: 2rem;
+            }
+        }
+
+        /* Further refinement for very small screens (e.g., mobile portrait) */
+        @media (max-width: 480px) {
+            .sidebar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .sidebar-header {
+                justify-content: center;
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            .sidebar-footer {
+                width: 100%;
+                justify-content: center;
+            }
+            .sidebar-footer .user-profile img {
+                height: 32px;
+                width: 32px;
+            }
+            .points-summary .total-points {
+                font-size: 3rem;
+            }
+            .points-summary .total-points svg {
+                width: 40px;
+                height: 40px;
+            }
+            .points-summary .label {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="var(--primary-green)"/>
+                <path d="M12 4.79L19.29 8.6L12 12.41L4.71 8.6L12 4.79Z" fill="var(--dark-green)"/>
+                <path d="M12 13.59L19.29 9.78L22 11.2L12 16.2L2 11.2L4.71 9.78L12 13.59Z" fill="var(--dark-green)"/>
+                <path d="M12 17.41L19.29 13.6L22 15L12 20L2 15L4.71 13.6L12 17.41Z" fill="var(--dark-green)"/>
+            </svg>
+            <h1 class="poppins-font">Zero2Hero</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="collection_schedules.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Collection Schedules</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="report_waste.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                        <span>Submit Garbage</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="feedback.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1-8v6m-4 2h8m-8 4v2m-6 0h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Give Feedback</span>
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="collector_information.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h2a2 2 0 002-2V7a2 2 0 00-2-2h-3L13 3H8L6 5H3a2 2 0 00-2 2v11a2 2 0 002 2h2m14 0h-2M5 20h2m0 0h10M9 14h6m-3-3v6m-3-3h6M7 10h.01M17 10h.01"/>
+                        </svg>
+                        <span>Collector Information</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="user_nortification.html">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17l-3 3m0 0l-3-3m3 3V3"/>
+                       </svg>
+                        <span>Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="vehicle_tracking.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.447 2.224A1 1 0 0021 18.382V7.618a1 1 0 00-.447-.894L15 4m0 13V4"/>
+                        </svg>
+                        <span>Vehicle Tracking</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <img src="https://placehold.co/40x40/d1fae5/065f46?text=N" alt="User Avatar">
+                <span id="loggedInUserName">Nimal</span>
+            </div>
+            <a href="login.html" class="hover:text-red-500" title="Logout">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-body">
+            <section id="reward-points" class="dashboard-section">
+                <h3 class="poppins-font mb-8">Your Reward Points</h3>
+                
+                <div class="points-summary">
+                    <div class="total-points">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-12h2v2h-2zm0 4h2v4h-2z" />
+                        </svg>
+                        <span id="currentTotalPoints">4</span>
+                    </div>
+                    <p class="label">Available Points</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="poppins-font text-2xl font-bold text-gray-700 mb-6 border-b-2 border-gray-100 pb-3">Recent Transactions</h4>
+                        <div id="pointsHistory" class="space-y-4">
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-21</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-15</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                            <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 transform -rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Redeemed all points</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points text-red-500">-56</span>
+                            </div>
+                             <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500 transform -rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Redeemed all points: 46</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points text-red-500">-48</span>
+                            </div>
+                             <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for collecting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points">+48</span>
+                            </div>
+                             <div class="points-history-item flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 transform rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                    <div>
+                                        <span class="description">Points earned for reporting waste</span>
+                                        <div class="text-sm text-gray-500">2025-06-14</div>
+                                    </div>
+                                </div>
+                                <span class="points">+10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="poppins-font text-2xl font-bold text-gray-700 mb-6 border-b-2 border-gray-100 pb-3">Available Rewards</h4>
+                        <div class="space-y-4">
+                            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h5 class="font-bold text-lg text-gray-800">Your Points</h5>
+                                    <span class="font-bold text-lg text-green-600">4 points</span>
+                                </div>
+                                <p class="text-gray-600 mb-4 text-sm">Redeem your earned points</p>
+                                <p class="text-gray-600 mb-4 text-sm">Points earned from reporting and collecting waste</p>
+                                <button class="button-primary w-full py-2.5 px-4 text-base rounded-md" id="redeemAllPointsButton">
+                                    Redeem All Points
+                                </button>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h5 class="font-bold text-lg text-gray-800">Default Reward</h5>
+                                    <span class="font-bold text-lg text-green-600">10 points</span>
+                                </div>
+                                <p class="text-gray-600 mb-4 text-sm">Default Collection info</p>
+                                <button class="button-primary w-full py-2.5 px-4 text-base rounded-md bg-gray-300 text-gray-700 hover:bg-gray-400">
+                                    Redeem Reward
+                                </button>
+                            </div>
+
+                            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h5 class="font-bold text-lg text-gray-800">Waste Collection Reward</h5>
+                                    <span class="font-bold text-lg text-green-600">50 points</span>
+                                </div>
+                                <p class="text-gray-600 mb-4 text-sm">Points earned from waste collection</p>
+                                <button class="button-primary w-full py-2.5 px-4 text-base rounded-md bg-gray-300 text-gray-700 hover:bg-gray-400">
+                                    Redeem Reward
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            function setActiveLink() {
+                const currentPath = window.location.pathname.split('/').pop();
+                sidebarLinks.forEach(link => {
+                    if (link.getAttribute('href') === currentPath) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            setActiveLink();
+
+            const loggedInUserName = document.getElementById('loggedInUserName');
+            const userName = localStorage.getItem('userName');
+            if (loggedInUserName && userName) {
+                loggedInUserName.textContent = userName;
+            } else if (loggedInUserName) {
+                loggedInUserName.textContent = 'Guest';
+            }
+
+            // Reward Points Logic
+            const currentTotalPointsElem = document.getElementById('currentTotalPoints');
+            const pointsHistoryElem = document.getElementById('pointsHistory');
+            const redeemAllPointsButton = document.getElementById('redeemAllPointsButton');
+
+            // Initial dummy data as per the image
+            let rewardPoints = {
+                total: 4,
+                history: [
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-21", type: "earned" },
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-15", type: "earned" },
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-14", type: "earned" },
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-14", type: "earned" },
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-14", type: "earned" },
+                    { description: "Redeemed all points", points: -56, date: "2025-06-14", type: "redeemed" },
+                    { description: "Redeemed all points: 46", points: -48, date: "2025-06-14", type: "redeemed" },
+                    { description: "Points earned for collecting waste", points: 48, date: "2025-06-14", type: "earned" },
+                    { description: "Points earned for reporting waste", points: 10, date: "2025-06-14", type: "earned" },
+                ]
+            };
+
+            function updatePointsDisplay() {
+                currentTotalPointsElem.textContent = rewardPoints.total;
+
+                // Clear previous entries
+                pointsHistoryElem.innerHTML = ''; 
+
+                if (rewardPoints.history.length === 0) {
+                    pointsHistoryElem.innerHTML = '<p class="text-center text-gray-500 py-4">No reward history yet. Start reporting waste!</p>';
+                } else {
+                    // History is already ordered by image, so no need to sort here
+                    rewardPoints.history.forEach(item => {
+                        const historyItemDiv = document.createElement('div');
+                        historyItemDiv.className = 'points-history-item flex items-center justify-between';
+                        
+                        const iconColor = item.type === 'earned' ? 'text-green-500' : 'text-red-500';
+                        const iconRotation = item.type === 'earned' ? 'rotate-45' : '-rotate-45';
+                        const pointsColor = item.type === 'earned' ? 'text-green-500' : 'text-red-500';
+                        const pointsSign = item.type === 'earned' ? '+' : '';
+
+                        historyItemDiv.innerHTML = `
+                            <div class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ${iconColor} transform ${iconRotation}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="${item.type === 'earned' ? 'M14 5l7 7m0 0l-7 7m7-7H3' : 'M10 19l-7-7m0 0l7-7m-7 7h18'}" />
+                                </svg>
+                                <div>
+                                    <span class="description">${item.description}</span>
+                                    <div class="text-sm text-gray-500">${item.date}</div>
+                                </div>
+                            </div>
+                            <span class="points ${pointsColor}">${pointsSign}${item.points}</span>
+                        `;
+                        pointsHistoryElem.appendChild(historyItemDiv);
+                    });
+                }
+            }
+
+            // Function to simulate adding points from waste report (this would come from report_waste.html)
+            function addPointsFromWasteReport(wasteType, weightKg) {
+                // Dummy logic for points: 5 points per kg of waste
+                const pointsEarned = Math.round(weightKg * 5); 
+                const description = `Points earned for reporting ${wasteType} (${weightKg} kg)`;
+                const date = new Date().toISOString().split('T')[0]; // Format YYYY-MM-DD
+
+                // Add to the beginning of the history array
+                rewardPoints.history.unshift({ description, points: pointsEarned, date, type: "earned" });
+                rewardPoints.total += pointsEarned;
+                
+                // Keep history trimmed if it gets too long, e.g., last 100 items
+                if (rewardPoints.history.length > 100) {
+                    rewardPoints.history = rewardPoints.history.slice(0, 100);
+                }
+
+                localStorage.setItem('zero2hero_rewardPoints', JSON.stringify(rewardPoints));
+                updatePointsDisplay();
+                console.log(`Earned ${pointsEarned} points for ${wasteType} (${weightKg}kg)! Total: ${rewardPoints.total}`);
+            }
+
+            // --- Dummy Data and Simulation ---
+            // On page load, get points from localStorage or use initial dummy data
+            const storedRewardPoints = localStorage.getItem('zero2hero_rewardPoints');
+            if (storedRewardPoints) {
+                rewardPoints = JSON.parse(storedRewardPoints);
+            } else {
+                // If no data in localStorage, store the initial dummy data
+                localStorage.setItem('zero2hero_rewardPoints', JSON.stringify(rewardPoints));
+            }
+
+            updatePointsDisplay(); // Initial display of points
+
+            // Example of how points could be added from 'report_waste.html'
+            const lastWasteReport = JSON.parse(localStorage.getItem('lastWasteReport'));
+            if (lastWasteReport && lastWasteReport.reported) {
+                addPointsFromWasteReport(lastWasteReport.type, lastWasteReport.weight);
+                // Clear the flag so points aren't added repeatedly on refresh
+                localStorage.removeItem('lastWasteReport'); 
+            }
+
+            // Redeem All Points button click handler
+            redeemAllPointsButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                if (rewardPoints.total > 0) {
+                    const redeemedAmount = rewardPoints.total;
+                    rewardPoints.total = 0;
+                    const date = new Date().toISOString().split('T')[0];
+                    rewardPoints.history.unshift({ description: `Redeemed all points: ${redeemedAmount}`, points: -redeemedAmount, date, type: "redeemed" });
+                    localStorage.setItem('zero2hero_rewardPoints', JSON.stringify(rewardPoints));
+                    updatePointsDisplay();
+                    alert(`Successfully redeemed ${redeemedAmount} points!`);
+                } else {
+                    alert('You have no points to redeem.');
+                }
+            });
+             // Add event listeners for other "Redeem Reward" buttons
+            document.querySelectorAll('.dashboard-section button:not(#redeemAllPointsButton)').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('This reward type redemption is not yet implemented.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

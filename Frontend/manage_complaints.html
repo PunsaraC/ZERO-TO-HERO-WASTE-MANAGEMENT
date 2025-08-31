@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaints</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .container { max-width: 1000px; margin: 30px auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #343a40; border-bottom: 2px solid #dee2e6; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        select { padding: 5px; border-radius: 4px; }
+        .status-pending { color: orange; font-weight: bold; }
+        .status-resolved { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Complaints Management</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Submitted By</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>C-001</td>
+                    <td>user_john</td>
+                    <td>Missed pickup on 17th July</td>
+                    <td>2025-07-18</td>
+                    <td class="status-pending">Pending</td>
+                    <td>
+                        <form action="update_complaint_status.php" method="post" style="display:inline;">
+                            <input type="hidden" name="complaint_id" value="1">
+                            <select name="status">
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr>
+                    <td>C-002</td>
+                    <td>jane_d</td>
+                    <td>Waste spillage on road</td>
+                    <td>2025-07-17</td>
+                    <td class="status-resolved">Resolved</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

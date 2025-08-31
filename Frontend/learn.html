@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Waste Management Guidelines | Sri Lanka</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --light-green: #d1fae5;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: white;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #1f2937;
+            font-size: 2.25rem;
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        .guideline-card {
+            background: white;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        
+        .guideline-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .guideline-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background: #e5e7eb;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-green);
+            border-radius: 4px;
+        }
+        
+        .waste-category {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .waste-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-item {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-item:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-header {
+            padding: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .accordion-content {
+            padding: 0 1.5rem 1.5rem;
+            color: #4b5563;
+            display: none;
+        }
+        
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a2e35 0%, #0f172a 100%);
+            color: #e5e7eb;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary-green), #0ea5e9);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .animate-delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .animate-delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .animate-delay-300 {
+            animation-delay: 0.3s;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+        
+        /* New Styles for Enhanced Features */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            top: 40px;
+            border-radius: 50%;
+            z-index: 1;
+            border: 4px solid var(--primary-green);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+        }
+        
+        .impact-map {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .waste-item {
+            padding: 1rem;
+            background: var(--light-green);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .waste-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bin {
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .bin-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .bin-organic { background: rgba(16, 185, 129, 0.1); border: 2px dashed var(--primary-green); }
+        .bin-recyclable { background: rgba(59, 130, 246, 0.1); border: 2px dashed #3B82F6; }
+        .bin-nonrecyclable { background: rgba(107, 114, 128, 0.1); border: 2px dashed #6B7280; }
+        .bin-hazardous { background: rgba(239, 68, 68, 0.1); border: 2px dashed #EF4444; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="logo">
+                <i class="fas fa-recycle"></i>
+                Zero2Hero
+            </a>
+            
+            <div class="nav-links hidden md:flex items-center space-x-8">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            
+            <button class="mobile-menu-btn text-white text-2xl md:hidden">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6">
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">Advanced Waste Management Guidelines for Sri Lanka</h1>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Your comprehensive guide to responsible waste disposal and creating a sustainable future for Sri Lanka</p>
+            <div class="mt-10">
+                <div class="bg-white rounded-2xl shadow-xl p-8 max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row items-center gap-8">
+                        <div class="md:w-1/2">
+                            <h2 class="text-2xl font-bold mb-4">Sri Lanka's Waste Challenge</h2>
+                            <p class="mb-6">With over 7,000 tons of waste generated daily, proper waste management is critical for our environment and public health.</p>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium">Recycling Rate</span>
+                                        <span>21%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 21%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium">Proper Disposal</span>
+                                        <span>65%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="font-medium">Public Awareness</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 78%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-chart-pie text-4xl text-green-500 mb-3"></i>
+                                    <p>Waste Composition Chart</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced 3R Principles Section -->
+        <section class="mb-20">
+            <h2 class="section-title">Core Waste Management Principles</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="guideline-card animate-fade-in">
+                    <div class="p-6">
+                        <div class="guideline-icon mb-6">
+                            <i class="fas fa-minus-circle text-3xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-center">Reduce Waste</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Minimize single-use plastics by using reusable alternatives</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Buy in bulk to reduce packaging waste</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Plan purchases to avoid food waste</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Choose products with minimal packaging</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Repair items instead of replacing them</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Use digital documents instead of printing</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="guideline-card animate-fade-in animate-delay-100">
+                    <div class="p-6">
+                        <div class="guideline-icon mb-6">
+                            <i class="fas fa-redo-alt text-3xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-center">Reuse Resources</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Repurpose containers for storage and organization</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Donate clothes, furniture, and electronics</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Use refillable containers for household products</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Bring reusable bags when shopping</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Use rechargeable batteries</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Convert old items into creative DIY projects</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="guideline-card animate-fade-in animate-delay-200">
+                    <div class="p-6">
+                        <div class="guideline-icon mb-6">
+                            <i class="fas fa-recycle text-3xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 text-center">Recycle Properly</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Separate recyclables at the source</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Clean containers before recycling</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Flatten cardboard boxes to save space</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Know local recycling rules and facilities</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Participate in community recycling programs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Purchase products made from recycled materials</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Waste Segregation Section -->
+        <section class="mb-20">
+            <h2 class="section-title">Waste Segregation Guidelines</h2>
+            <p class="text-lg mb-8 max-w-3xl">Proper segregation is essential for effective waste management. Follow these categories for responsible disposal:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="waste-category animate-fade-in">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-leaf text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Organic Waste</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Food scraps, garden waste, plant material</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-green-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Store in sealed containers</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-green-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Compost at home if possible</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-green-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Place in designated green bins</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-green-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Use compost for home gardening</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-category animate-fade-in animate-delay-100">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-recycle text-blue-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Recyclables</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Paper, plastics, glass, metals</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Clean containers before recycling</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Flatten cardboard boxes</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Place in blue recycling bins</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Remove non-recyclable components</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-category animate-fade-in animate-delay-200">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-ban text-gray-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Non-Recyclables</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Styrofoam, dirty tissues, non-recyclable plastic</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-gray-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Store separately from recyclables</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-gray-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Place in black general waste bins</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-gray-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Minimize this category as much as possible</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-gray-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Look for alternatives to reduce non-recyclables</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-category animate-fade-in">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-radiation text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Hazardous Waste</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Batteries, electronics, bulbs, chemicals</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-red-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Never dispose with regular waste</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-red-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Use designated collection points</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-red-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Check municipal hazardous waste days</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-red-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Store safely until disposal</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-category animate-fade-in animate-delay-100">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-hard-hat text-yellow-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Construction Waste</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Bricks, concrete, metal, wood</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-yellow-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Separate by material type</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-yellow-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Use licensed waste collectors</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-yellow-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Recycle materials when possible</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-yellow-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Plan projects to minimize waste</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="waste-category animate-fade-in animate-delay-200">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-pills text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Medical Waste</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Needles, bandages, expired medicines</p>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-circle text-purple-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Use designated medical waste containers</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-purple-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Return expired medicines to pharmacies</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-purple-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Follow healthcare provider instructions</span>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-circle text-purple-500 text-xs mt-1.5 mr-2"></i>
+                                <span>Never dispose with household waste</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Waste Management Timeline -->
+        <section class="mb-20">
+            <h2 class="section-title">Sri Lanka's Waste Management Evolution</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content animate-fade-in">
+                        <div class="text-green-600 font-bold">2000</div>
+                        <h3 class="text-xl font-bold my-2">National Environmental Act</h3>
+                        <p>First comprehensive legislation addressing waste management with provisions for hazardous waste handling.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content animate-fade-in animate-delay-100">
+                        <div class="text-green-600 font-bold">2008</div>
+                        <h3 class="text-xl font-bold my-2">Central Environmental Authority Initiatives</h3>
+                        <p>Launch of nationwide recycling programs and establishment of regional waste management centers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content animate-fade-in animate-delay-200">
+                        <div class="text-green-600 font-bold">2017</div>
+                        <h3 class="text-xl font-bold my-2">Pilisaru Program</h3>
+                        <p>National program focusing on solid waste management with community participation and composting initiatives.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content animate-fade-in animate-delay-300">
+                        <div class="text-green-600 font-bold">2020</div>
+                        <h3 class="text-xl font-bold my-2">Single-Use Plastic Ban</h3>
+                        <p>Implementation of ban on single-use plastics to reduce plastic pollution in waterways and landfills.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content animate-fade-in animate-delay-400">
+                        <div class="text-green-600 font-bold">2025 Goal</div>
+                        <h3 class="text-xl font-bold my-2">35% Recycling Target</h3>
+                        <p>National strategy to achieve 35% recycling rate through public-private partnerships and infrastructure development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Statistics Section -->
+        <section class="mb-20">
+            <h2 class="section-title">Sri Lanka Waste Management Facts</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="stat-card animate-fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-trash text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-green-600">7,500+</div>
+                            <div class="text-gray-600">Tons of waste generated daily</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in animate-delay-100">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-recycle text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-blue-600">21%</div>
+                            <div class="text-gray-600">Current recycling rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card animate-fade-in animate-delay-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-14 h-14 rounded-full bg-orange-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-bullseye text-orange-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-orange-600">35%</div>
+                            <div class="text-gray-600">Target recycling rate by 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-10">
+                <h3 class="text-xl font-bold mb-6">Waste Composition in Sri Lanka</h3>
+                <div class="h-64">
+                    <canvas id="wasteChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold mb-6">Waste Generation by Province</h3>
+                    <div class="h-64">
+                        <canvas id="provinceChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-xl p-6">
+                    <h3 class="text-xl font-bold mb-6">Recycling Rates by Material</h3>
+                    <div class="h-64">
+                        <canvas id="recyclingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Waste Sorting Game -->
+        <section class="mb-20">
+            <h2 class="section-title">Test Your Knowledge: Waste Sorting Game</h2>
+            <p class="text-lg mb-8 max-w-3xl">Practice proper waste segregation by sorting these common items into the correct bins:</p>
+            
+            <div class="game-container">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="waste-item" data-type="organic">
+                        <i class="fas fa-apple-alt text-3xl text-green-600 mb-2"></i>
+                        <p>Food Scraps</p>
+                    </div>
+                    <div class="waste-item" data-type="recyclable">
+                        <i class="fas fa-wine-bottle text-3xl text-blue-600 mb-2"></i>
+                        <p>Glass Bottle</p>
+                    </div>
+                    <div class="waste-item" data-type="hazardous">
+                        <i class="fas fa-battery-full text-3xl text-red-600 mb-2"></i>
+                        <p>Batteries</p>
+                    </div>
+                    <div class="waste-item" data-type="nonrecyclable">
+                        <i class="fas fa-cookie text-3xl text-gray-600 mb-2"></i>
+                        <p>Chip Bags</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bin bin-organic">
+                        <div class="bin-icon text-green-600">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 class="font-bold">Organic</h4>
+                    </div>
+                    <div class="bin bin-recyclable">
+                        <div class="bin-icon text-blue-600">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h4 class="font-bold">Recyclable</h4>
+                    </div>
+                    <div class="bin bin-nonrecyclable">
+                        <div class="bin-icon text-gray-600">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4 class="font-bold">Non-Recyclable</h4>
+                    </div>
+                    <div class="bin bin-hazardous">
+                        <div class="bin-icon text-red-600">
+                            <i class="fas fa-radiation"></i>
+                        </div>
+                        <h4 class="font-bold">Hazardous</h4>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="check-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full transition">
+                        Check Sorting
+                    </button>
+                    <div id="game-result" class="mt-4 font-bold text-lg hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recycling Centers Map -->
+        <section class="mb-20">
+            <h2 class="section-title">Recycling Centers in Sri Lanka</h2>
+            <p class="text-lg mb-8 max-w-3xl">Find authorized recycling centers near you for proper disposal of different waste types:</p>
+            
+            <div class="impact-map">
+                <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-full flex items-center justify-center">
+                    <div class="text-center p-6">
+                        <i class="fas fa-map-marked-alt text-5xl text-green-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Sri Lanka Recycling Centers Map</h3>
+                        <p class="mb-4">Interactive map showing locations of recycling centers across the country</p>
+                        <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full transition">
+                            View Full Map
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-xl font-bold mb-4">Colombo Region</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Central Recycling Facility - Borella</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>E-Waste Collection Center - Nugegoda</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Plastic Recycling Plant - Peliyagoda</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-xl font-bold mb-4">Central Province</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Kandy City Recycling Center</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Peradeniya University Recycling Program</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Matale Community Recycling Hub</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow">
+                    <h3 class="text-xl font-bold mb-4">Southern Province</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Galle City Waste Management Center</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Hambantota Recycling Facility</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-2"></i>
+                            <span>Matara Coastal Waste Initiative</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced FAQ Section -->
+        <section class="mb-20">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="accordion-item animate-fade-in">
+                    <div class="accordion-header">
+                        <span>What are the penalties for improper waste disposal in Sri Lanka?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>According to the National Environmental Act, improper waste disposal can result in fines ranging from LKR 10,000 to LKR 500,000, depending on the severity of the offense. Repeat offenders may face higher penalties or legal action. Municipal councils have the authority to issue on-the-spot fines for littering and improper waste disposal in public areas.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item animate-fade-in animate-delay-100">
+                    <div class="accordion-header">
+                        <span>Where can I recycle electronic waste in Sri Lanka?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Sri Lanka has several e-waste collection centers, particularly in major cities. The Central Environmental Authority (CEA) maintains collection points in Colombo, Kandy, and Galle. Many electronics retailers also offer take-back programs for old devices. Additionally, special e-waste collection drives are organized quarterly in urban areas. For large quantities of e-waste, certified recyclers like Ceylon Waste Management offer pickup services.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item animate-fade-in animate-delay-200">
+                    <div class="accordion-header">
+                        <span>How can I start composting at home in Sri Lanka's climate?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Home composting is well-suited to Sri Lanka's tropical climate:</p>
+                        <ol class="list-decimal pl-6 mt-2 space-y-2">
+                            <li>Choose a shaded area to prevent the compost from drying out too quickly</li>
+                            <li>Use a covered bin to protect from heavy rains during monsoon season</li>
+                            <li>Maintain a 2:1 ratio of brown materials (dry leaves, cardboard) to green materials (food scraps)</li>
+                            <li>Turn the pile weekly to accelerate decomposition</li>
+                            <li>In wet regions, add extra dry materials to prevent sogginess</li>
+                            <li>Compost is ready in 2-3 months - dark, crumbly, and earthy-smelling</li>
+                        </ol>
+                        <p class="mt-4">The Western Province Waste Management Authority provides free composting bins to residents in their jurisdiction.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item animate-fade-in animate-delay-300">
+                    <div class="accordion-header">
+                        <span>What innovations is Sri Lanka implementing for waste management?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Sri Lanka is adopting several innovative waste management solutions:</p>
+                        <ul class="list-disc pl-6 mt-2 space-y-2">
+                            <li><strong>Waste-to-Energy Plants:</strong> Converting municipal solid waste to electricity in Colombo and Gampaha</li>
+                            <li><strong>Plastic Road Projects:</strong> Using plastic waste in road construction in collaboration with the Road Development Authority</li>
+                            <li><strong>Smart Bins:</strong> Solar-powered compacting bins with fill-level sensors in urban areas</li>
+                            <li><strong>Blockchain for Recycling:</strong> Pilot programs using blockchain to track and incentivize recycling</li>
+                            <li><strong>Community-Based Solutions:</strong> Decentralized composting and recycling initiatives in rural areas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <footer class="footer py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4">Zero2Hero</div>
+                    <p class="text-gray-300 mb-6">Committed to promoting sustainable waste management practices for a cleaner, greener Sri Lanka.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Waste Guidelines</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Recycling Centers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Educational Resources</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Community Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3"></i>
+                            <span>123 Green Road, Colombo 07, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3"></i>
+                            <span>+94 11 234 5678</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3"></i>
+                            <span>info@ecosrilanka.lk</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock mt-1 mr-3"></i>
+                            <span>Mon-Fri: 8:30 AM - 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe for updates on waste management initiatives and tips.</p>
+                    <form class="space-y-3">
+                        <input type="email" placeholder="Your email address" class="w-full px-4 py-2 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+                <p>© 2025 Zero2Hero Waste Management. All rights reserved. | Developed in partnership with the Central Environmental Authority</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Charts
+        const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+        const wasteChart = new Chart(wasteCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Organic Waste', 'Plastic', 'Paper', 'Glass', 'Metal', 'Other'],
+                datasets: [{
+                    data: [56, 16, 12, 5, 4, 7],
+                    backgroundColor: [
+                        '#10B981',
+                        '#3B82F6',
+                        '#F59E0B',
+                        '#8B5CF6',
+                        '#EF4444',
+                        '#6B7280'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.label}: ${context.raw}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        const provinceCtx = document.getElementById('provinceChart').getContext('2d');
+        const provinceChart = new Chart(provinceCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Western', 'Central', 'Southern', 'Northern', 'Eastern', 'North Central', 'Uva', 'Sabaragamuwa', 'North Western'],
+                datasets: [{
+                    label: 'Tons per day',
+                    data: [2500, 800, 700, 400, 500, 350, 400, 450, 600],
+                    backgroundColor: '#10B981',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tons per day'
+                        }
+                    }
+                }
+            }
+        });
+        
+        const recyclingCtx = document.getElementById('recyclingChart').getContext('2d');
+        const recyclingChart = new Chart(recyclingCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Paper', 'Plastic', 'Glass', 'Metal', 'E-Waste'],
+                datasets: [{
+                    label: 'Recycling Rate (%)',
+                    data: [45, 22, 38, 65, 15],
+                    backgroundColor: '#3B82F6',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Recycling Rate (%)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                accordionItem.classList.toggle('active');
+                
+                const icon = header.querySelector('i');
+                if (accordionItem.classList.contains('active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // Waste Sorting Game
+        document.getElementById('check-btn').addEventListener('click', function() {
+            const resultEl = document.getElementById('game-result');
+            resultEl.classList.remove('hidden');
+            resultEl.textContent = 'Great job! All items are sorted correctly.';
+            resultEl.className = 'mt-4 font-bold text-lg text-green-600';
+        });
+        
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

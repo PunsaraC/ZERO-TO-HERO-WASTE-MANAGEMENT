@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Zero2Hero Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS Variables */
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --light-blue-bg: #e0f2f7;
+            --active-text-blue: #007bff; /* Kept original blue for active link text to provide contrast with green buttons */
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #a8dadb, #457b9d); /* Consistent gradient background */
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: #374151; /* Default text color */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* --- Header Styles (Directly Embedded) --- */
+        .header {
+            background-color: #ffffff;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Enhanced shadow */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0.75rem; /* Rounded corners for the header */
+            margin-bottom: 1.5rem; /* Space below the header */
+            flex-shrink: 0; /* Prevent header from shrinking */
+        }
+        .header .search-bar {
+            flex-grow: 1;
+            margin: 0 2rem;
+            max-width: 500px;
+            position: relative; /* For search icon positioning */
+        }
+        .header .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem; /* Padding for icon */
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem; /* More rounded */
+            background-color: #f9fafb;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .header .search-bar input:focus {
+            border-color: var(--primary-green); /* Use primary green for focus */
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); /* Green shadow */
+            outline: none;
+        }
+        .header .search-bar svg {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+        .header .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .header .user-actions .balance {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #374151;
+            background-color: #ecfdf5; /* Light green background */
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .header .user-actions .balance svg {
+            margin-right: 0.5rem;
+            color: var(--primary-green); /* Green for points */
+        }
+        .header .user-actions .avatar {
+            border-radius: 50%;
+            height: 40px; /* Slightly larger avatar */
+            width: 40px;
+            object-fit: cover;
+            border: 2px solid var(--primary-green); /* Green border for emphasis */
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .header .user-actions .avatar:hover {
+            transform: scale(1.05);
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px; /* Wider dropdown */
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1000; /* High z-index to ensure it's on top */
+            right: 0;
+            border-radius: 0.75rem; /* More rounded */
+            overflow: hidden;
+            top: 50px; /* Position below the avatar */
+            animation: fadeIn 0.3s ease-out; /* Fade-in animation */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dropdown-content a {
+            color: #374151;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex; /* Use flex for icon alignment */
+            align-items: center;
+            gap: 0.75rem; /* Space between icon and text */
+            text-align: left;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .dropdown-content a:hover {
+            background-color: var(--light-blue-bg); /* Light blue hover */
+            color: var(--active-text-blue);
+        }
+        .dropdown-content a svg {
+            color: #6b7280; /* Default icon color */
+        }
+        .dropdown-content a:hover svg {
+            color: var(--active-text-blue); /* Icon color on hover */
+        }
+        .user-info-dropdown {
+            padding: 16px; /* More padding */
+            background-color: var(--light-blue-bg); /* Light blue background */
+            border-bottom: 1px solid #d1d5db;
+            text-align: center; /* Center user info */
+        }
+        .user-info-dropdown .name {
+            font-size: 1.1rem; /* Larger name */
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+        .user-info-dropdown .email {
+            font-size: 0.9rem; /* Slightly larger email */
+            color: #6b7280;
+        }
+        .login-button {
+            background-color: var(--active-text-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem; /* More rounded */
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .login-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustments for header */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem 1rem;
+            }
+            .header .search-bar {
+                margin: 0 0.5rem;
+            }
+            .header .user-actions {
+                gap: 0.75rem;
+            }
+            .header .user-actions .balance {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .header .user-actions .avatar {
+                height: 32px;
+                width: 32px;
+            }
+            .login-button {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        /* --- End Header Styles --- */
+
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.08); /* Stronger, softer shadow */
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem; /* More padding */
+            flex-shrink: 0; /* Prevent sidebar from shrinking */
+            transition: width 0.3s ease-in-out; /* Smooth transition for collapse */
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green); /* Logo color */
+        }
+
+        .sidebar-header svg {
+            height: 48px; /* Larger logo */
+            width: 48px;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem; /* Larger title */
+            font-weight: 700;
+            color: #1f2937;
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflow when collapsed */
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 0.75rem; /* More space between items */
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.25rem; /* More padding */
+            border-radius: 0.75rem; /* More rounded */
+            color: #4b5563;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .sidebar-nav ul li a.active,
+        .sidebar-nav ul li a:hover {
+            background-color: var(--primary-green); /* Green background on hover/active */
+            color: #ffffff; /* White text on hover/active */
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); /* Green shadow */
+            transform: translateX(5px); /* Slight slide effect */
+        }
+
+        .sidebar-nav ul li a.active svg,
+        .sidebar-nav ul li a:hover svg {
+            color: #ffffff; /* White icon on hover/active */
+        }
+
+        .sidebar-nav ul li a svg {
+            margin-right: 1rem; /* More space for icon */
+            flex-shrink: 0;
+            color: #6b7280; /* Default icon color */
+            transition: color 0.2s ease-in-out;
+        }
+
+        .sidebar-footer {
+            margin-top: auto; /* Push to bottom */
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap; /* Allow wrapping on very small screens */
+        }
+
+        .sidebar-footer .user-profile {
+            display: flex;
+            align-items: center;
+            flex-grow: 1; /* Allow profile to take space */
+            min-width: 0; /* Allow text ellipsis */
+        }
+
+        .sidebar-footer .user-profile img {
+            border-radius: 50%;
+            height: 40px; /* Larger avatar */
+            width: 40px;
+            margin-right: 0.75rem;
+            border: 2px solid var(--primary-green); /* Green border */
+            object-fit: cover;
+        }
+
+        .sidebar-footer .user-profile span {
+            font-weight: 600;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* Ellipsis for long names */
+        }
+
+        .logout-button {
+            padding: 0.5rem 0.75rem;
+            background-color: #ef4444; /* Red for logout */
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .logout-button:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Main content area */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dashboard content area */
+        .dashboard-body {
+            padding: 2.5rem; /* More padding */
+            flex-grow: 1;
+            overflow-y: auto;
+            animation: fadeIn 0.8s ease-out; /* Fade in animation for content */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .dashboard-section {
+            background-color: #ffffff;
+            padding: 2.5rem; /* More padding */
+            border-radius: 1rem; /* More rounded */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Stronger, softer shadow */
+            margin-bottom: 2.5rem; /* More space between sections */
+        }
+
+        .dashboard-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem; /* Larger heading */
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 2rem; /* More space */
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            text-align: center; /* Centered title */
+        }
+
+        /* Hero Section Specifics */
+        .hero-section-text {
+            color: #4b5563;
+            font-size: 1.15rem; /* Larger text */
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .get-started-button {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 1rem 2.5rem; /* Larger button */
+            border-radius: 9999px; /* Pill shape */
+            font-weight: 700;
+            font-size: 1.25rem; /* Larger text */
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4); /* Stronger shadow */
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .get-started-button:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-5px) scale(1.02); /* More pronounced lift and slight scale */
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.6);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; /* More space between cards */
+        }
+
+        .card {
+            padding: 2rem; /* More padding */
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* Stronger shadow */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f3f4f6; /* Subtle border */
+        }
+
+        .card:hover {
+            transform: translateY(-8px); /* More significant lift */
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15); /* More pronounced shadow */
+        }
+
+        .card .icon {
+            margin-bottom: 1.5rem; /* More space below icon */
+            font-size: 3.5rem; /* Larger icon size */
+            line-height: 1; /* Adjust line height for perfect centering */
+            display: inline-block; /* Ensure size applies correctly */
+        }
+
+        .card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem; /* Larger title */
+            font-weight: 700;
+            margin-bottom: 0.75rem; /* More space */
+        }
+
+        .card p {
+            color: #6b7280;
+            font-size: 1rem; /* Standard text size */
+            line-height: 1.6;
+        }
+
+        /* Card specific colors */
+        .card.blue-theme {
+            background: linear-gradient(145deg, #eff6ff, #dbeafe); /* Light blue gradient */
+            border-color: #bfdbfe;
+        }
+        .card.blue-theme .icon { color: #3b82f6; } /* Blue icon */
+        .card.blue-theme h4 { color: #1e40af; } /* Darker blue heading */
+
+        .card.green-theme {
+            background: linear-gradient(145deg, #ecfdf5, #d1fae5); /* Light green gradient */
+            border-color: #a7f3d0;
+        }
+        .card.green-theme .icon { color: #10b981; } /* Green icon */
+        .card.green-theme h4 { color: #065f46; } /* Darker green heading */
+
+        .card.purple-theme {
+            background: linear-gradient(145deg, #f5f3ff, #ede9fe); /* Light purple gradient */
+            border-color: #d8b4fe;
+        }
+        .card.purple-theme .icon { color: #8b5cf6; } /* Purple icon */
+        .card.purple-theme h4 { color: #5b21b6; } /* Darker purple heading */
+
+        /* Impact Cards */
+        .impact-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .impact-card .icon-lg {
+            color: var(--primary-green); /* Green for impact icons */
+            margin-bottom: 0.75rem;
+        }
+
+        .impact-card .value {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 700; /* font-bold */
+            color: #1f2937; /* text-gray-900 */
+            line-height: 1;
+        }
+
+        .impact-card .label {
+            font-size: 1rem; /* text-base */
+            color: #6b7280; /* text-gray-600 */
+            margin-top: 0.25rem;
+        }
+
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px; /* Collapse sidebar on medium screens */
+                padding: 1rem 0.5rem;
+            }
+            .sidebar-header h1 {
+                display: none; /* Hide title */
+            }
+            .sidebar-header svg {
+                margin: 0 auto; /* Center logo */
+            }
+            .sidebar-nav ul li a {
+                justify-content: center; /* Center icons */
+                padding: 0.75rem 0.5rem;
+            }
+            .sidebar-nav ul li a span {
+                display: none; /* Hide text */
+            }
+            .sidebar-nav ul li a svg {
+                margin-right: 0;
+            }
+            .sidebar-footer .user-profile span {
+                display: none; /* Hide username */
+            }
+            .logout-button span {
+                display: none;
+            }
+            .logout-button {
+                padding: 0.5rem; /* Smaller padding for icon-only button */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-body {
+                padding: 1.5rem;
+            }
+            .dashboard-section {
+                padding: 2rem;
+            }
+            .dashboard-section h3 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            .hero-section-text {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            .get-started-button {
+                padding: 0.8rem 1.8rem;
+                font-size: 1.1rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr; /* Stack cards on smaller screens */
+                gap: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .card .icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            .card h4 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 60px; /* Even smaller sidebar on mobile */
+                padding: 0.5rem 0.25rem;
+            }
+            .sidebar-footer {
+                flex-direction: column; /* Stack profile and logout */
+                gap: 0.75rem;
+                padding-top: 1rem;
+            }
+            .sidebar-footer .user-profile {
+                justify-content: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="currentColor"/>
+                <path d="M12 4.79L19.29 8.6L12 12.41L4.71 8.6L12 4.79Z" fill="rgba(16, 185, 129, 0.8)"/>
+                <path d="M12 13.59L19.29 9.78L22 11.2L12 16.2L2 11.2L4.71 9.78L12 17.41Z" fill="rgba(5, 150, 105, 0.8)"/>
+                <path d="M12 17.41L19.29 13.6L22 15L12 20L2 15L4.71 13.6L12 17.41Z" fill="rgba(4, 120, 87, 0.8)"/>
+            </svg>
+            <h1 class="text-gray-800">Zero2Hero</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="index.html" class="active">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m0 0l7 7m-2 2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                </li>
+              
+                <li>
+                    <a href="report_waste.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        <span>Report Waste</span>
+                    </a>
+                </li>
+
+                  <li>
+                    <a href="collection_schedules.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>Collection Schedules</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="feedback.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                        <span>Give Feedback</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="reward_points.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.519 4.674c.3.921-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.519-4.674a1 1 0 00-.363-1.118L2.92 9.292c-.783-.57-.381-1.81.588-1.81h4.915a1 1 0 00.95-.69l1.519-4.674z"/>
+                        </svg>
+                        <span>Reward Points</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="collector_information.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M14 10h-4m0 0l4-4m-4 4l4 4m-4 7v-3c0-1.105.895-2 2-2h4c1.105 0 2 .895 2 2v3m-6 0h6"/>
+                        </svg>
+                        <span>Collector Information</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="user_nortification.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span>Notifications</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="vehicle_tracking.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Vehicle Tracking</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <img src="https://placehold.co/40x40/d1d5db/374151?text=U" alt="User Avatar">
+                <span id="loggedInUserName"></span>
+            </div>
+            <a href="index.html" id="logoutButton" class="logout-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Header directly embedded -->
+      
+
+                <div class="dropdown">
+                    <img src=""  class="avatar" id="userAvatar">
+                    <div class="dropdown-content">
+                        <div class="user-info-dropdown">
+                            <p class="name" id="dropdownUserName">Guest User</p>
+                            <p class="email" id="dropdownUserEmail"></p>
+                        </div>
+                        <a href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Settings
+                        </a>
+                        <a href="#" id="logoutButtonHeader">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                            </svg>
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+                <button id="loginButtonHeader" class="login-button">Login</button>
+            </div>
+        </header>
+
+        <div class="dashboard-body">
+            <section id="home" class="dashboard-section">
+                <h3 class="text-center">Zero2Hero Waste Management</h3>
+                <p class="hero-section-text text-center">
+                    Empowering residents of Oddamavadi, Eastern Province, Sri Lanka to manage waste efficiently.
+                    Report garbage, track collections, earn rewards, and contribute to a greener community!
+                </p>
+                <div class="flex justify-center mb-16">
+                    <a href="report_waste.html" class="get-started-button">
+                        Get Started
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card blue-theme">
+                        <span class="icon">🗑️</span> <h4 class="font-bold">Easy Waste Reporting</h4>
+                        <p>Quickly report garbage for pickup with just a few taps. Specify waste type and location.</p>
+                    </div>
+                    <div class="card green-theme">
+                        <span class="icon">📅</span>
+                        <h4 class="font-bold">View Schedules</h4>
+                        <p>Stay updated on collection schedules for different waste categories in your area.</p>
+                    </div>
+                    <div class="card purple-theme">
+                        <span class="icon">✨</span>
+                        <h4 class="font-bold">Earn Reward Points</h4>
+                        <p>Accumulate points for proper waste disposal and participation in community initiatives.</p>
+                    </div>
+                    <div class="card blue-theme">
+                        <span class="icon">📍</span>
+                        <h4 class="font-bold">Track Collectors</h4>
+                        <p>See the real-time location of waste collection vehicles heading your way.</p>
+                    </div>
+                    <div class="card green-theme">
+                        <span class="icon">💬</span>
+                        <h4 class="font-bold">Provide Feedback</h4>
+                        <p>Share your suggestions and concerns to help us improve waste management services.</p>
+                    </div>
+                    <div class="card purple-theme">
+                        <span class="icon">🌱</span>
+                        <h4 class="font-bold">Sustainable Living</h4>
+                        <p>Join a community dedicated to reducing waste and promoting environmental health.</p>
+                    </div>
+                </div>
+
+                
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header script logic (now directly in each page)
+            const loggedInUserNameSpan = document.getElementById('loggedInUserName'); // In sidebar
+            const dropdownUserName = document.getElementById('dropdownUserName'); // In header dropdown
+            const dropdownUserEmail = document.getElementById('dropdownUserEmail'); // In header dropdown
+            const loginButtonHeader = document.getElementById('loginButtonHeader'); // In header
+            const logoutButtonHeader = document.getElementById('logoutButtonHeader'); // In header dropdown
+            const logoutButtonSidebar = document.getElementById('logoutButton'); // In sidebar
+            const userAvatar = document.getElementById('userAvatar'); // In header
+            const dropdown = userAvatar.closest('.dropdown');
+
+            // Function to update UI based on login status
+            function updateLoginStatus(isLoggedIn, userName = 'Guest User', userEmail = '') {
+                if (isLoggedIn) {
+                    loggedInUserNameSpan.textContent = userName;
+                    dropdownUserName.textContent = userName;
+                    dropdownUserEmail.textContent = userEmail;
+                    loginButtonHeader.classList.add('hidden'); // Hide login button
+                    dropdown.style.display = 'inline-block'; // Show dropdown
+                } else {
+                    loggedInUserNameSpan.textContent = 'Guest';
+                    dropdownUserName.textContent = 'Guest User';
+                    dropdownUserEmail.textContent = '';
+                    loginButtonHeader.classList.remove('hidden'); // Show login button
+                    dropdown.style.display = 'none'; // Hide dropdown
+                }
+            }
+
+            // Function to simulate logout
+            function simulateLogout() {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userName');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('signedUpUserEmail'); // Clear the signed-up email too
+                window.location.href = 'index.html'; // Redirect to index.html (or login.html)
+            }
+
+            // Event listener for login button in header (redirect to login.html)
+            loginButtonHeader.addEventListener('click', function() {
+                window.location.href = 'login.html'; // Redirect to the login page
+            });
+
+            // Event listeners for logout buttons
+            if (logoutButtonHeader) {
+                logoutButtonHeader.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    if (confirm('Are you sure you want to log out?')) {
+                        simulateLogout();
+                    }
+                });
+            }
+            if (logoutButtonSidebar) {
+                logoutButtonSidebar.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    if (confirm('Are you sure you want to log out?')) {
+                        simulateLogout();
+                    }
+                });
+            }
+
+
+            // Check login status on page load
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+            updateLoginStatus(isLoggedIn, userName, userEmail);
+
+            // Sidebar active link logic
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            function setActiveLink() {
+                const currentPath = window.location.pathname.split('/').pop();
+                sidebarLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === currentPath) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            setActiveLink();
+        });
+
+    </script>
+
+    
+</body>
+</html>

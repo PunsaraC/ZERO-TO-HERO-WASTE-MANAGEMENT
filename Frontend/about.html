@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero2Hero - Transforming Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --light-blue-bg: #e0f2f7;
+            --accent-blue: #0ea5e9;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+            color: #374151;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.75rem;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            color: #4b5563;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-green);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+        }
+        
+        .cta-button {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            padding: 0.75rem 1.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.3);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        .hero {
+            background: linear-gradient(120deg, #d4f2e9 0%, #a8dadb 100%);
+            padding: 7rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.eedama.org/wp-content/uploads/composting.jpg');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            color: #1f2937;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero p {
+            font-size: 1.35rem;
+            color: #4b5563;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #1f2937;
+            text-align: center;
+            font-size: 2.75rem;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        .team-member-card {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .team-member-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-green);
+            opacity: 0.2;
+            transition: all 0.5s ease;
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-member-card:hover::before {
+            transform: scale(15);
+            opacity: 0.05;
+        }
+        
+        .team-member-card img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 9999px;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--primary-green);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .impact-stat {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .impact-stat:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 5rem;
+            color: var(--primary-green);
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+        
+        .client-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-green);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a2e35 0%, #0f172a 100%);
+            color: #e5e7eb;
+            padding: 5rem 2rem 2rem;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, var(--primary-green), var(--accent-blue));
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .feature-content {
+            padding: 2rem;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            top: 40px;
+            border-radius: 50%;
+            z-index: 1;
+            border: 4px solid var(--primary-green);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                left: 0 !important;
+            }
+            
+            .timeline-content::after {
+                left: -10px !important;
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 5rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .animate-delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .animate-delay-300 {
+            animation-delay: 0.3s;
+        }
+        
+        .animate-delay-400 {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <i class="fas fa-recycle logo-icon"></i>
+            Zero2Hero
+        </a>
+        
+        <div class="nav-links hidden md:flex items-center space-x-8">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html" class="cta-button">Login</a>
+        </div>
+        
+        <button class="mobile-menu-btn text-gray-600 text-2xl md:hidden">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="animate-fade-in !text-white">Revolutionizing Waste Management for a Sustainable Future</h1>
+                <p class="animate-fade-in animate-delay-100 !text-white">At Zero2Hero, we're transforming waste from a global challenge into an opportunity for innovation, community empowerment, and environmental stewardship.</p>
+                <div class="mt-8 animate-fade-in animate-delay-200">
+                    <a href="#solutions" class="cta-button inline-block mr-4">Our Solutions</a>
+                    
+                </div>
+            </div>
+        </section>
+
+       
+
+        <section class="py-20 px-4" id="about">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Who We Are</h2>
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <p class="text-lg mb-6 leading-relaxed">Founded in 2018 in Colombo, Sri Lanka, Zero2Hero emerged from a shared vision to tackle the growing waste management crisis. Our founders, environmental scientists and tech innovators, recognized that traditional approaches were failing communities and ecosystems alike.</p>
+                        <p class="text-lg mb-6 leading-relaxed">Today, we're a multidisciplinary team of 50+ experts spanning waste management, AI development, community engagement, and sustainability strategy. We've expanded our operations to 3 countries and partnered with 12 municipalities to implement our cutting-edge solutions.</p>
+                        <p class="text-lg mb-8 leading-relaxed">Our mission is simple yet ambitious: to eliminate waste pollution through technology that empowers communities, optimizes resources, and creates economic opportunities from what was once considered trash.</p>
+                        <div class="flex gap-4">
+                            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium">Sustainability</div>
+                            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium">Innovation</div>
+                            <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium">Community</div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <div class="relative">
+                            <img src="https://img.freepik.com/premium-photo/garbage-bin-collection-waste-collector-with-rubbish_1016675-2263.jpg" alt="Zero2Hero team" class="rounded-xl shadow-xl w-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gray-50" id="solutions">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Our Innovative Solutions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="feature-card animate-fade-in">
+                        <img src="https://tvbrics.com/upload/resize_cache/iblock/cdc/800_500_0/cdc6de2ec4d5ef089a1440aced6b6148.jpg" alt="Smart Bins" class="feature-image">
+                        <div class="feature-content">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-trash-alt text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Smart Collection Systems</h3>
+                            <p class="text-gray-600 mb-4">IoT-enabled bins with fill-level sensors optimize collection routes, reducing fuel consumption by up to 40%.</p>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card animate-fade-in animate-delay-100">
+                        <img src="https://www.housesumo.com/wp-content/uploads/2020/12/How-to-Properly-Recycle-Your-Waste.jpg" alt="Recycling" class="feature-image">
+                        <div class="feature-content">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-recycle text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Material Recovery Facilities</h3>
+                            <p class="text-gray-600 mb-4">AI-powered sorting systems that increase recycling rates and purity while reducing processing costs.</p>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card animate-fade-in animate-delay-200">
+                        <img src="https://www.easyfundraising.org.uk/blog/wp-content/uploads/2023/08/9-Innovative-Wildlife-Conservation-Fundraising-Ideas-1.png" alt="Community" class="feature-image">
+                        <div class="feature-content">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-mobile-alt text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Community Engagement Platform</h3>
+                            <p class="text-gray-600 mb-4">Mobile app that educates, rewards recycling, and connects citizens to local sustainability initiatives.</p>
+                            
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Our Waste Transformation Process</h2>
+                <div class="space-y-6 max-w-3xl mx-auto">
+                    <div class="process-step animate-fade-in">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Smart Collection</h3>
+                            <p class="text-gray-600">Our IoT sensors monitor bin fill levels in real-time, optimizing collection routes to reduce fuel consumption and emissions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step animate-fade-in animate-delay-100">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Automated Sorting</h3>
+                            <p class="text-gray-600">AI-powered systems identify and separate materials with 95% accuracy, maximizing resource recovery.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step animate-fade-in animate-delay-200">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Resource Transformation</h3>
+                            <p class="text-gray-600">Recovered materials are processed into high-quality recycled products or converted to clean energy.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="process-step animate-fade-in animate-delay-300">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Data Insights</h3>
+                            <p class="text-gray-600">Our analytics platform provides actionable insights to municipalities and businesses for continuous improvement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Environmental Impact Metrics</h2>
+                <div class="chart-container animate-fade-in">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content animate-fade-in">
+                            <div class="text-green-600 font-bold">June 2018</div>
+                            <h3 class="text-xl font-bold my-2">Zero2Hero Founded</h3>
+                            <p>Launched with a mission to solve Sri Lanka's waste crisis through technology and community engagement.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content animate-fade-in animate-delay-100">
+                            <div class="text-green-600 font-bold">March 2019</div>
+                            <h3 class="text-xl font-bold my-2">First Municipal Partnership</h3>
+                            <p>Signed agreement with Colombo Municipal Council to implement smart waste management system.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content animate-fade-in animate-delay-200">
+                            <div class="text-green-600 font-bold">November 2020</div>
+                            <h3 class="text-xl font-bold my-2">AI Sorting Breakthrough</h3>
+                            <p>Developed proprietary AI technology that increased material recovery efficiency by 70%.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content animate-fade-in animate-delay-300">
+                            <div class="text-green-600 font-bold">July 2022</div>
+                            <h3 class="text-xl font-bold my-2">Regional Expansion</h3>
+                            <p>Expanded operations to India and Bangladesh, serving 5 million residents across 12 cities.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content animate-fade-in animate-delay-400">
+                            <div class="text-green-600 font-bold">Present</div>
+                            <h3 class="text-xl font-bold my-2">Global Recognition</h3>
+                            <p>Awarded UN Sustainable Development Goals Pioneer for innovative waste solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">Meet Our Leadership</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="team-member-card animate-fade-in">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Jane Doe">
+                        <h3 class="text-xl font-bold">Jane Doe</h3>
+                        <p class="text-gray-600 mb-3">Co-Founder & CEO</p>
+                        <p class="text-sm text-gray-500">Environmental scientist with 15 years in sustainable development. Former UN advisor on urban resilience.</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            
+                        </div>
+                    </div>
+                    <div class="team-member-card animate-fade-in animate-delay-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="John Smith">
+                        <h3 class="text-xl font-bold">John Smith</h3>
+                        <p class="text-gray-600 mb-3">Co-Founder & CTO</p>
+                        <p class="text-sm text-gray-500">AI and robotics expert. Developed award-winning waste sorting algorithms. PhD in Machine Learning.</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            
+                        </div>
+                    </div>
+                    <div class="team-member-card animate-fade-in animate-delay-200">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sara Khan">
+                        <h3 class="text-xl font-bold">Sara Khan</h3>
+                        <p class="text-gray-600 mb-3">Head of Community Outreach</p>
+                        <p class="text-sm text-gray-500">Social entrepreneur with expertise in community mobilization. Founded 3 award-winning NGOs.</p>
+                        <div class="mt-4 flex justify-center space-x-3">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4" id="testimonials">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="section-title">What Our Partners Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="testimonial-card animate-fade-in">
+                        <div class="testimonial-content">
+                            <p class="text-gray-600 italic mb-6">"Implementing Zero2Hero's system reduced our collection costs by 35% while increasing recycling rates. Their technology has transformed how we manage waste in our city."</p>
+                            <div class="client-info">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="client-image">
+                                <div>
+                                    <h4 class="font-bold">Rajiv Sharma</h4>
+                                    <p class="text-sm text-gray-600">City Manager, Bangalore Municipal Corporation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card animate-fade-in animate-delay-100">
+                        <div class="testimonial-content">
+                            <p class="text-gray-600 italic mb-6">"The community engagement platform has changed residents' behavior. We've seen a 60% decrease in improper waste disposal since implementing Zero2Hero's solution."</p>
+                            <div class="client-info">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="client-image">
+                                <div>
+                                    <h4 class="font-bold">Priya Fernando</h4>
+                                    <p class="text-sm text-gray-600">Sustainability Director, Colombo City Council</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-4 bg-gradient-to-r from-green-500 to-teal-600 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Join the Waste Revolution</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Whether you're a municipality, business, or concerned citizen, we have solutions to transform your waste management.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="contact.html" class="bg-white text-green-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-lg">Get Started Today</a>
+                    <a href="signup_user.html" class="bg-transparent border-2 border-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-green-700 transition">Explore Our Solutions</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="footer-logo">Zero2Hero</div>
+                    <p class="text-gray-300 mb-6">Transforming waste management through innovation, technology, and community engagement.</p>
+                    <div class="social-links flex space-x-3">
+                       <a href="https://www.facebook.com/wastesl/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/intent/post?url=waste.lk&text=Check%20this%20out!"><i class="fab fa-twitter"></i></a>
+                        <a href="https://api.whatsapp.com/send/?text=Check+this+out%3A+waste.lk&type=custom_url&app_absent=0"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url=waste.lk"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <div class="footer-links flex flex-col space-y-3">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+                
+                
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact Us</h4>
+                    <address class="text-gray-300 not-italic">
+                        <p class="mb-3"><i class="fas fa-map-marker-alt mr-3"></i> 123 Green Avenue, Colombo, Sri Lanka</p>
+                        <p class="mb-3"><i class="fas fa-phone mr-3"></i> +94 112 345 678</p>
+                        <p class="mb-3"><i class="fas fa-envelope mr-3"></i> info@zero2hero.com</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-6 text-center text-gray-400">
+                <p>© 2025 Zero2Hero Waste Management. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animated counter for statistics
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText.replace(/,/g, '');
+                
+                const inc = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc).toLocaleString();
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            };
+            
+            // Set data targets
+            if (counter.id === 'stat1') counter.setAttribute('data-target', 12500);
+            if (counter.id === 'stat2') counter.setAttribute('data-target', 42);
+            if (counter.id === 'stat3') counter.setAttribute('data-target', 8500);
+            if (counter.id === 'stat4') counter.setAttribute('data-target', 68);
+            
+            updateCount();
+        });
+        
+        // Initialize Chart.js
+        const ctx = document.getElementById('impactChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Recycling Rate', 'Collection Efficiency', 'Cost Reduction', 'Carbon Footprint'],
+                datasets: [{
+                    label: 'Before Zero2Hero',
+                    data: [25, 65, 0, 100],
+                    backgroundColor: 'rgba(75, 85, 99, 0.7)',
+                    borderColor: 'rgba(75, 85, 99, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'After Zero2Hero',
+                    data: [78, 92, 35, 62],
+                    backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                    borderColor: 'rgba(16, 185, 129, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Waste Management Improvement Metrics (%)',
+                        font: {
+                            size: 18
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+        
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        document.querySelectorAll('.animate-fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

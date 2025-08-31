@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .container { max-width: 800px; margin: 30px auto; padding: 2rem; }
+        .settings-card { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        h2 { color: #007bff; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .form-group { margin-bottom: 1rem; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="time"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>System Settings</h1>
+
+        <div class="settings-card">
+            <h2>Manage Collection Schedules</h2>
+            <form action="add_schedule.php" method="post">
+                <div class="form-group">
+                    <label for="area">Area / Zone</label>
+                    <input type="text" id="area" name="area" placeholder="e.g., North District, Sector 4" required>
+                </div>
+                <div class="form-group">
+                    <label for="day_of_week">Day of the Week</label>
+                    <input type="text" id="day_of_week" name="day_of_week" placeholder="e.g., Monday" required>
+                </div>
+                <div class="form-group">
+                    <label for="start_time">Start Time</label>
+                    <input type="time" id="start_time" name="start_time" required>
+                </div>
+                <div class="form-group">
+                    <label for="end_time">End Time</label>
+                    <input type="time" id="end_time" name="end_time" required>
+                </div>
+                <button type="submit">Add New Schedule</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

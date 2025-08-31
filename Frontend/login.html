@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Zero2Hero Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #a8dadb, #457b9d); /* Blue-green gradient */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden; /* Hide scrollbar if content slightly overflows */
+        }
+
+        .login-container {
+            max-width: 420px; /* Slightly wider */
+            width: 100%;
+            background-color: #ffffff;
+            padding: 2.5rem; /* More padding */
+            border-radius: 1.25rem; /* More rounded corners */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Stronger, softer shadow */
+            position: relative;
+            z-index: 10;
+            animation: fadeInScale 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .login-container h2 {
+            font-family: 'Poppins', sans-serif; /* Poppins for heading */
+            font-size: 2.25rem; /* Larger heading */
+            color: #1f2937; /* Darker text */
+            margin-bottom: 1.5rem; /* More space below heading */
+        }
+
+        .input-group label {
+            font-weight: 600; /* Semi-bold label */
+            color: #374151; /* Darker gray for labels */
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 0.75rem 1rem; /* More padding */
+            border: 1px solid #d1d5db; /* Lighter border */
+            border-radius: 0.625rem; /* Slightly more rounded inputs */
+            transition: all 0.2s ease-in-out;
+            font-size: 1rem; /* Standard font size */
+            color: #1f2937;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #10b981; /* Green focus border */
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3); /* Green glow on focus */
+            outline: none;
+        }
+
+        .password-toggle-group {
+            position: relative;
+        }
+
+        .password-toggle-group input {
+            padding-right: 3rem; /* Space for eye icon */
+        }
+
+        .password-toggle-group .eye-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6b7280; /* Gray icon */
+            transition: color 0.2s ease;
+        }
+
+        .password-toggle-group .eye-icon:hover {
+            color: #1f2937; /* Darker on hover */
+        }
+
+        .login-button {
+            background-color: #10b981; /* Primary green */
+            color: white;
+            padding: 0.9rem 1.5rem; /* More vertical padding */
+            border-radius: 0.75rem; /* More rounded button */
+            font-weight: 700; /* Bolder text */
+            letter-spacing: 0.025em; /* Slight letter spacing */
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); /* Stronger shadow */
+            display: flex; /* For loading spinner */
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .login-button:hover {
+            background-color: #059669; /* Darker green on hover */
+            transform: translateY(-3px); /* Lift effect */
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.5); /* More pronounced shadow */
+        }
+
+        .login-button:disabled {
+            background-color: #a7f3d0; /* Lighter green when disabled */
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer-text p {
+            font-size: 0.95rem; /* Slightly larger footer text */
+            color: #4b5563;
+        }
+
+        .footer-text a {
+            color: #10b981; /* Green links */
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .footer-text a:hover {
+            color: #059669; /* Darker green on hover */
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #ef4444; /* Red for error messages */
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 1.5rem;
+            }
+            .login-container h2 {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+            .input-group input,
+            .input-group select {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            .login-button {
+                padding: 0.75rem 1rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="flex flex-col items-center mb-6">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-green-500 mb-3">
+                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="currentColor"/>
+                <path d="M12 4.79L19.29 8.6L12 12.41L4.71 8.6L12 4.79Z" fill="#10B981"/>
+                <path d="M12 13.59L19.29 9.78L22 11.2L12 16.2L2 11.2L4.71 9.78L12 17.41Z" fill="#059669"/>
+                <path d="M12 17.41L19.29 13.6L22 15L12 20L2 15L4.71 13.6L12 17.41Z" fill="#047857"/>
+            </svg>
+            <h2 class="text-3xl font-bold text-center mb-2">Login to Zero2Hero</h2>
+            <p class="text-gray-500 text-sm">Empowering a cleaner planet, together.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5">
+            <div class="input-group">
+                <label for="loginIdentifier" class="block text-sm mb-2">Email or Username</label>
+                <input type="text" id="loginIdentifier" name="loginIdentifier" required
+                       class="w-full">
+                <p id="identifierError" class="error-message hidden">Please enter your email or username.</p>
+            </div>
+
+            <div class="input-group password-toggle-group">
+                <label for="loginPassword" class="block text-sm mb-2">Password</label>
+                <input type="password" id="loginPassword" name="loginPassword" required
+                       class="w-full">
+                <span class="eye-icon" id="togglePassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </span>
+                <p id="passwordError" class="error-message hidden">Please enter your password.</p>
+            </div>
+
+            <div class="text-right text-sm">
+                <a href="#" class="text-blue-600 hover:underline">Forgot Password?</a>
+            </div>
+
+            <div class="input-group">
+                <label for="userRole" class="block text-sm mb-2">Login As:</label>
+                <select id="userRole" name="userRole"
+                        class="w-full">
+                    <option value="user">User</option>
+                    <option value="collector">Collector</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" id="loginButton"
+                    class="w-full login-button">
+                <span id="buttonText">Login</span>
+                <div id="loadingSpinner" class="spinner hidden"></div>
+            </button>
+            <p id="loginErrorMessage" class="error-message text-center hidden mt-4">Invalid credentials. Please try again.</p>
+        </form>
+
+        <div class="footer-text text-center mt-8">
+            <p>Don't have an account?</p>
+            <p class="mt-2">
+                <a href="signup_user.html" class="inline-block px-2 py-1">Sign up as a User</a> |
+                <a href="signup_collector.html" class="inline-block px-2 py-1">Sign up as a Collector</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const loginIdentifier = document.getElementById('loginIdentifier');
+            const loginPassword = document.getElementById('loginPassword');
+            const userRole = document.getElementById('userRole');
+            const togglePassword = document.getElementById('togglePassword');
+            const loginButton = document.getElementById('loginButton');
+            const buttonText = document.getElementById('buttonText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const identifierError = document.getElementById('identifierError');
+            const passwordError = document.getElementById('passwordError');
+            const loginErrorMessage = document.getElementById('loginErrorMessage'); // New error message element
+
+            // Password Visibility Toggle
+            togglePassword.addEventListener('click', function() {
+                const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                loginPassword.setAttribute('type', type);
+                this.innerHTML = type === 'password' ?
+                    `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>` :
+                    `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19.5c-4.638 0-8.573-3.007-9.963-7.178a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c1.5 0 2.909.289 4.205.825M12 19.5v-2.75m0 2.75a9.75 9.75 0 005.45-1.75M12 19.5c-1.657 0-3-.895-3-2s1.343-2 3-2 3-.895 3-2-1.343-2-3-2m0 8c1.11 0 2.08.402 2.592 1L21 12l-4.408 3.592c-.512.598-1.482 1-2.592 1-2.762 0-5-2.238-5-5s2.238-5 5-5z" />
+                    </svg>`;
+            });
+
+            // Handle form submission
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                // Reset error messages
+                identifierError.classList.add('hidden');
+                passwordError.classList.add('hidden');
+                loginErrorMessage.classList.add('hidden'); // Hide general login error
+                loginIdentifier.classList.remove('border-red-500', 'focus:ring-red-500');
+                loginPassword.classList.remove('border-red-500', 'focus:ring-red-500');
+
+                let isValid = true;
+
+                if (loginIdentifier.value.trim() === '') {
+                    identifierError.classList.remove('hidden');
+                    loginIdentifier.classList.add('border-red-500', 'focus:ring-red-500');
+                    isValid = false;
+                }
+
+                if (loginPassword.value.trim() === '') {
+                    passwordError.classList.remove('hidden');
+                    loginPassword.classList.add('border-red-500', 'focus:ring-red-500');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return; // Stop if validation fails
+                }
+
+                // Simulate loading state
+                buttonText.textContent = '';
+                loadingSpinner.classList.remove('hidden');
+                loginButton.disabled = true;
+
+                // Simulate API call for authentication
+                setTimeout(() => {
+                    const identifier = loginIdentifier.value;
+                    const password = loginPassword.value;
+                    const role = userRole.value;
+                    let authenticated = false;
+                    let storedUserName = '';
+                    let storedUserEmail = '';
+                    let redirectUrl = 'index.html'; // Default redirect
+
+                    if (role === 'user') {
+                        const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                        const user = registeredUsers.find(u => (u.email === identifier || u.username === identifier) && u.password === password);
+                        if (user) {
+                            authenticated = true;
+                            storedUserName = user.username; // Use username from signup as display name
+                            storedUserEmail = user.email;
+                            redirectUrl = 'user_dashboard.html';
+                        }
+                    } else if (role === 'collector') {
+                        const registeredCollectors = JSON.parse(localStorage.getItem('registeredCollectors') || '[]');
+                        const collector = registeredCollectors.find(c => (c.email === identifier || c.nicNumber === identifier) && c.password === password);
+                        if (collector) {
+                            authenticated = true;
+                            storedUserName = collector.collectorName; // Use collector's full name as display name
+                            storedUserEmail = collector.email;
+                            redirectUrl = 'collector_dashboard.html';
+                        }
+                    } else if (role === 'admin') {
+                        // Hardcoded admin credentials for demonstration
+                        const adminUsername = 'admin';
+                        const adminPassword = 'admin123';
+                        if (identifier === adminUsername && password === adminPassword) {
+                            authenticated = true;
+                            storedUserName = 'Admin User';
+                            storedUserEmail = adminUsername;
+                            redirectUrl = 'admin_dashboard.html';
+                        }
+                    }
+
+                    if (authenticated) {
+                        localStorage.setItem('isLoggedIn', 'true');
+                        localStorage.setItem('userName', storedUserName);
+                        localStorage.setItem('userEmail', storedUserEmail);
+                        localStorage.setItem('userRole', role); // Store the role
+                        window.location.href = redirectUrl;
+                    } else {
+                        loginErrorMessage.classList.remove('hidden'); // Show error message
+                        buttonText.textContent = 'Login';
+                        loadingSpinner.classList.add('hidden');
+                        loginButton.disabled = false;
+                    }
+
+                }, 1000); // Simulate API call delay
+            });
+        });
+    </script>
+</body>
+</html>

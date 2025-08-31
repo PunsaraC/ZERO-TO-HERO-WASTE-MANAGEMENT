@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Zero2Hero Waste Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS Variables */
+        :root {
+            --primary-green: #10b981;
+            --dark-green: #059669;
+            --light-blue-bg: #e0f2f7;
+            --active-text-blue: #007bff;
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #a8dadb, #457b9d);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            color: #374151;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            flex-shrink: 0;
+            transition: width 0.3s ease-in-out;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .sidebar-header svg {
+            height: 48px;
+            width: 48px;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1.25rem;
+            border-radius: 0.75rem;
+            color: #4b5563;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .sidebar-nav ul li a.active,
+        .sidebar-nav ul li a:hover {
+            background-color: var(--primary-green);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+            transform: translateX(5px);
+        }
+
+        .sidebar-nav ul li a.active svg,
+        .sidebar-nav ul li a:hover svg {
+            color: #ffffff;
+        }
+
+        .sidebar-nav ul li a svg {
+            margin-right: 1rem;
+            flex-shrink: 0;
+            color: #6b7280;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-footer .user-profile {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .sidebar-footer .user-profile img {
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            margin-right: 0.75rem;
+            border: 2px solid var(--primary-green);
+            object-fit: cover;
+        }
+
+        .sidebar-footer .user-profile span {
+            font-weight: 600;
+            color: #1f2937;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .logout-button {
+            padding: 0.5rem 0.75rem;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .logout-button:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Main content area */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+        }
+
+        .dashboard-section {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+        }
+
+        .dashboard-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .label {
+            font-size: 1rem;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        .data-table th {
+            background-color: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .data-table td img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.25rem;
+        }
+
+        .data-table .status-badge {
+            padding: 0.3em 0.8em;
+            border-radius: 9999px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            line-height: 1;
+        }
+
+        .status-pending { background-color: #fffbeb; color: #f59e0b; }
+        .status-approved { background-color: #eff6ff; color: #3b82f6; }
+        .status-en-route { background-color: #e0f2f7; color: #007bff; }
+        .status-collected { background-color: #d1fae5; color: #059669; }
+        .status-resolved { background-color: #d1fae5; color: #059669; } /* For complaints */
+        .status-open { background-color: #fffbeb; color: #f59e0b; } /* For complaints */
+        .status-active { background-color: #d1fae5; color: #059669; }
+        .status-inactive { background-color: #fef2f2; color: #ef4444; }
+
+
+        .action-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .action-button:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .action-button.red {
+            background-color: #ef4444;
+        }
+        .action-button.red:hover {
+            background-color: #dc2626;
+        }
+
+        .message-box {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+            display: none; /* Hidden by default */
+        }
+
+        .message-box.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .message-box.info {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                padding: 1rem 0.5rem;
+            }
+            .sidebar-header h1 { display: none; }
+            .sidebar-header svg { margin: 0 auto; }
+            .sidebar-nav ul li a { justify-content: center; padding: 0.75rem 0.5rem; }
+            .sidebar-nav ul li a span { display: none; }
+            .sidebar-nav ul li a svg { margin-right: 0; }
+            .sidebar-footer .user-profile span { display: none; }
+            .logout-button span { display: none; }
+            .logout-button { padding: 0.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+            .dashboard-section {
+                padding: 2rem;
+            }
+            .dashboard-section h3 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr; /* Stack on small screens */
+            }
+            .data-table th, .data-table td {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+            .action-button {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar { width: 60px; padding: 0.5rem 0.25rem; }
+            .sidebar-footer { flex-direction: column; gap: 0.75rem; padding-top: 1rem; }
+            .sidebar-footer .user-profile { justify-content: center; margin-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="currentColor"/>
+                <path d="M12 4.79L19.29 8.6L12 12.41L4.71 8.6L12 4.79Z" fill="rgba(16, 185, 129, 0.8)"/>
+                <path d="M12 13.59L19.29 9.78L22 11.2L12 16.2L2 11.2L4.71 9.78L12 13.59Z" fill="rgba(5, 150, 105, 0.8)"/>
+                <path d="M12 17.41L19.29 13.6L22 15L12 20L2 15L4.71 13.6L12 17.41Z" fill="rgba(4, 120, 87, 0.8)"/>
+            </svg>
+            <h1 class="text-gray-800">Zero2Hero</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                
+                <li>
+                    <a href="admin_dashboard.html" class="active">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10v11h18V10M3 10l9-6 9 6M3 10h18"/>
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#service-performance">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span>Service Performance</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#waste-trends">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z"/>
+                        </svg>
+                        <span>Waste Trends</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#manage-complaints">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                        <span>Manage Complaints</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#manage-reports">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M17 10H7"/>
+                        </svg>
+                        <span>Manage Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#manage-users">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M14 10h-4m0 0l4-4m-4 4l4 4m-4 7v-3c0-1.105.895-2 2-2h4c1.105 0 2 .895 2 2v3m-6 0h6"/>
+                        </svg>
+                        <span>Manage Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#manage-collectors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h2a2 2 0 002-2V8a2 2 0 00-2-2h-2M14 10h-4m0 0l4-4m-4 4l4 4m-4 7v-3c0-1.105.895-2 2-2h4c1.105 0 2 .895 2 2v3m-6 0h6"/>
+                        </svg>
+                        <span>Manage Collectors</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#system-settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#vehicle-tracking">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>View Vehicle Tracking</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <img src="https://placehold.co/40x40/d1d5db/374151?text=A" alt="Admin Avatar">
+                <span id="loggedInAdminName"></span>
+            </div>
+            <a href="login.html" id="logoutButtonSidebar" class="logout-button">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="dashboard-section" id="service-performance">
+            <h3>Monitor Service Performance</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="value" id="totalWasteReports">0</div>
+                    <div class="label">Total Waste Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="pendingReports">0</div>
+                    <div class="label">Pending Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="collectedWaste">0 kg</div>
+                    <div class="label">Waste Collected (kg)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="activeCollectors">0</div>
+                    <div class="label">Active Collectors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="totalUsers">0</div>
+                    <div class="label">Registered Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="totalComplaints">0</div>
+                    <div class="label">Total Complaints</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="waste-trends">
+            <h3>Analyze Waste Trends</h3>
+            <p class="text-gray-600 text-center">
+                This section would display charts and graphs for waste trends (e.g., waste type distribution, collection volume over time).
+                <br>Integration with libraries like D3.js or Recharts would be used here.
+            </p>
+            <div class="w-full h-80 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500 text-lg mt-4">
+                [Waste Trend Chart Placeholder]
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="manage-complaints">
+            <h3>Manage Complaints</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintsTableBody">
+                        <!-- Complaints will be loaded here -->
+                        <tr><td colspan="7" class="text-center text-gray-500 py-4">No complaints to display.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="manage-reports">
+            <h3>Manage Reports</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Waste Type</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Reported Date</th>
+                            <th>Approved By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <!-- Waste reports will be loaded here -->
+                        <tr><td colspan="9" class="text-center text-gray-500 py-4">No waste reports to display.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="manage-users">
+            <h3>Manage Users</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be loaded here -->
+                        <tr><td colspan="7" class="text-center text-gray-500 py-4">No registered users to display.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="manage-collectors">
+            <h3>Manage Collectors</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>NIC</th>
+                            <th>Status</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="collectorsTableBody">
+                        <!-- Collectors will be loaded here -->
+                        <tr><td colspan="7" class="text-center text-gray-500 py-4">No registered collectors to display.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="system-settings">
+            <h3>Manage System Settings</h3>
+            <p class="text-gray-600 text-center">
+                This section allows administrators to configure system-wide settings.
+            </p>
+            <div class="w-full p-6 bg-gray-100 rounded-lg mt-4">
+                <h4 class="font-semibold text-lg mb-4">Reward Points Configuration</h4>
+                <div class="flex items-center gap-4 mb-4">
+                    <label for="pointsPerKg" class="text-gray-700">Points per kg of waste:</label>
+                    <input type="number" id="pointsPerKg" value="10" class="p-2 border rounded-md w-24">
+                    <button id="savePointsSetting" class="action-button">Save</button>
+                </div>
+                <h4 class="font-semibold text-lg mb-4">Default Collection Route Settings</h4>
+                <p class="text-gray-600">Configure and assign default collection routes to new collectors or areas.</p>
+                <button class="action-button mt-2">Configure Routes</button>
+            </div>
+        </div>
+
+        <div class="dashboard-section" id="vehicle-tracking">
+            <h3>View Vehicle Tracking</h3>
+            <p class="text-gray-600 text-center mb-4">
+                Monitor the live location of collectors who are currently en route to a pickup.
+            </p>
+            <div id="liveTrackingList" class="space-y-4">
+                <!-- Live tracking collectors will be listed here -->
+                <p class="text-gray-500 text-center">No collectors currently en route.</p>
+            </div>
+        </div>
+
+        <div id="messageBox" class="message-box hidden"></div>
+    </main>
+
+    <script type="module">
+        // Firebase SDK imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, deleteDoc, getDoc, addDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Initialization (Global variables provided by Canvas)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let adminId = null;
+        let adminName = null;
+        let adminEmail = null;
+        let adminRole = null;
+
+        const loggedInAdminNameSpan = document.getElementById('loggedInAdminName');
+        const messageBox = document.getElementById('messageBox');
+
+        // Performance Stats elements
+        const totalWasteReportsEl = document.getElementById('totalWasteReports');
+        const pendingReportsEl = document.getElementById('pendingReports');
+        const collectedWasteEl = document.getElementById('collectedWaste');
+        const activeCollectorsEl = document.getElementById('activeCollectors');
+        const totalUsersEl = document.getElementById('totalUsers');
+        const totalComplaintsEl = document.getElementById('totalComplaints');
+
+        // Table bodies
+        const complaintsTableBody = document.getElementById('complaintsTableBody');
+        const reportsTableBody = document.getElementById('reportsTableBody');
+        const usersTableBody = document.getElementById('usersTableBody'); // New
+        const collectorsTableBody = document.getElementById('collectorsTableBody'); // New
+        const liveTrackingList = document.getElementById('liveTrackingList');
+
+        // System Settings elements
+        const pointsPerKgInput = document.getElementById('pointsPerKg');
+        const savePointsSettingButton = document.getElementById('savePointsSetting');
+
+
+        function showMessage(type, message, autoHide = true) {
+            messageBox.textContent = message;
+            messageBox.classList.remove('hidden', 'success', 'info', 'warning', 'error');
+            messageBox.classList.add(`message-box-${type}`);
+            if (autoHide) {
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+        // Function to simulate logout
+        function simulateLogout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userRole');
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize Firebase
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Sign in with custom token or anonymously
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        adminId = user.uid;
+                        // Retrieve admin details from localStorage (set during login)
+                        adminName = localStorage.getItem('userName') || 'Admin User';
+                        adminEmail = localStorage.getItem('userEmail') || 'admin@example.com';
+                        adminRole = localStorage.getItem('userRole') || 'admin';
+
+                        if (adminRole !== 'admin') {
+                            showMessage('error', 'Access Denied: You are not authorized to view this page.', false);
+                            setTimeout(() => { window.location.href = 'index.html'; }, 3000);
+                            return;
+                        }
+
+                        console.log("Firebase Admin ID:", adminId);
+                        console.log("Logged in as Admin:", adminName, adminEmail);
+                        if (loggedInAdminNameSpan) loggedInAdminNameSpan.textContent = adminName;
+
+                        // Start listening for all data once authenticated
+                        listenForPerformanceStats();
+                        listenForComplaints();
+                        listenForWasteReports();
+                        listenForUsers(); // New
+                        listenForCollectors(); // New
+                        listenForLiveTrackingCollectors();
+                        loadSystemSettings(); // New
+
+                    } else {
+                        // Not authenticated, redirect to login
+                        showMessage('error', 'You must be logged in as an admin to view this page. Redirecting to login...', true);
+                        setTimeout(() => { window.location.href = 'login.html'; }, 3000);
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+                showMessage('error', 'Failed to initialize application. Please try again later.', true);
+            }
+
+            // Sidebar active link logic
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            function setActiveLink() {
+                const currentPath = window.location.pathname.split('/').pop();
+                sidebarLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === currentPath) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            setActiveLink();
+
+            // Logout button event listener
+            const logoutButtonSidebar = document.getElementById('logoutButtonSidebar');
+            if (logoutButtonSidebar) {
+                logoutButtonSidebar.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    showMessage('info', 'Logging out...', false);
+                    setTimeout(() => { simulateLogout(); }, 1000);
+                });
+            }
+
+            // System Settings Save Button Listener
+            if (savePointsSettingButton) {
+                savePointsSettingButton.addEventListener('click', savePointsPerKgSetting);
+            }
+        });
+
+        // --- Performance Monitoring Functions ---
+        function listenForPerformanceStats() {
+            if (!db) return;
+
+            // Total Waste Reports & Pending Reports
+            onSnapshot(collection(db, `artifacts/${appId}/public/data/wasteReports`), (snapshot) => {
+                let totalReports = 0;
+                let pendingReports = 0;
+                let collectedWasteKg = 0;
+
+                snapshot.forEach(doc => {
+                    totalReports++;
+                    const data = doc.data();
+                    if (data.status === 'Pending') {
+                        pendingReports++;
+                    }
+                    // This is a placeholder. You'd need a 'weight' field in your wasteReports.
+                    // For now, let's assume each collected report contributes 5kg for demo.
+                    if (data.status === 'Collected') {
+                        collectedWasteKg += 5; // Example: 5kg per collected report
+                    }
+                });
+                totalWasteReportsEl.textContent = totalReports;
+                pendingReportsEl.textContent = pendingReports;
+                collectedWasteEl.textContent = `${collectedWasteKg} kg`;
+            }, (error) => console.error("Error getting waste report stats:", error));
+
+            // Active Collectors (assuming 'active' means registered)
+            onSnapshot(collection(db, `artifacts/${appId}/public/data/registeredCollectors`), (snapshot) => {
+                activeCollectorsEl.textContent = snapshot.size;
+            }, (error) => console.error("Error getting collector stats:", error));
+
+            // Registered Users
+            onSnapshot(collection(db, `artifacts/${appId}/public/data/registeredUsers`), (snapshot) => {
+                totalUsersEl.textContent = snapshot.size;
+            }, (error) => console.error("Error getting user stats:", error));
+
+            // Total Complaints (You'll need a 'complaints' collection)
+            onSnapshot(collection(db, `artifacts/${appId}/public/data/complaints`), (snapshot) => {
+                totalComplaintsEl.textContent = snapshot.size;
+            }, (error) => console.error("Error getting complaint stats:", error));
+        }
+
+        // --- Manage Complaints Functions ---
+        function listenForComplaints() {
+            if (!db) return;
+
+            const q = query(collection(db, `artifacts/${appId}/public/data/complaints`)); // Assuming complaints are public
+
+            onSnapshot(q, (snapshot) => {
+                complaintsTableBody.innerHTML = ''; // Clear existing
+                if (snapshot.empty) {
+                    complaintsTableBody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-4">No complaints to display.</td></tr>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const complaint = { id: doc.id, ...doc.data() };
+                    renderComplaintRow(complaint);
+                });
+            }, (error) => console.error("Error fetching complaints:", error));
+        }
+
+        function renderComplaintRow(complaint) {
+            const row = complaintsTableBody.insertRow();
+            row.innerHTML = `
+                <td>${complaint.id.substring(0, 5)}...</td>
+                <td>${complaint.userName || 'N/A'}</td>
+                <td>${complaint.subject || 'N/A'}</td>
+                <td>${complaint.message.substring(0, 50)}...</td>
+                <td><span class="status-badge status-${complaint.status.toLowerCase()}">${complaint.status}</span></td>
+                <td>${complaint.timestamp ? new Date(complaint.timestamp.toDate()).toLocaleDateString() : 'N/A'}</td>
+                <td>
+                    ${complaint.status === 'Open' ? `<button class="action-button" onclick="resolveComplaint('${complaint.id}')">Resolve</button>` : ''}
+                    <button class="action-button red" onclick="deleteComplaint('${complaint.id}')">Delete</button>
+                </td>
+            `;
+        }
+
+        async function resolveComplaint(complaintId) {
+            if (!db) return;
+            try {
+                await updateDoc(doc(db, `artifacts/${appId}/public/data/complaints`, complaintId), {
+                    status: 'Resolved',
+                    resolvedBy: adminName,
+                    resolvedTimestamp: serverTimestamp()
+                });
+                showMessage('success', 'Complaint resolved successfully!', true);
+            } catch (e) {
+                console.error("Error resolving complaint:", e);
+                showMessage('error', 'Failed to resolve complaint: ' + e.message, true);
+            }
+        }
+
+        async function deleteComplaint(complaintId) {
+            if (!db) return;
+            if (!confirm('Are you sure you want to delete this complaint?')) return; // Use custom modal instead of confirm
+            try {
+                await deleteDoc(doc(db, `artifacts/${appId}/public/data/complaints`, complaintId));
+                showMessage('success', 'Complaint deleted successfully!', true);
+            } catch (e) {
+                console.error("Error deleting complaint:", e);
+                showMessage('error', 'Failed to delete complaint: ' + e.message, true);
+            }
+        }
+
+        // Expose functions to global scope for onclick attributes
+        window.resolveComplaint = resolveComplaint;
+        window.deleteComplaint = deleteComplaint;
+
+        // --- Manage Reports Functions ---
+        function listenForWasteReports() {
+            if (!db) return;
+
+            const q = query(collection(db, `artifacts/${appId}/public/data/wasteReports`));
+
+            onSnapshot(q, (snapshot) => {
+                reportsTableBody.innerHTML = ''; // Clear existing
+                if (snapshot.empty) {
+                    reportsTableBody.innerHTML = '<tr><td colspan="9" class="text-center text-gray-500 py-4">No waste reports to display.</td></tr>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const report = { id: doc.id, ...doc.data() };
+                    renderReportRow(report);
+                });
+            }, (error) => console.error("Error fetching waste reports:", error));
+        }
+
+        function renderReportRow(report) {
+            const row = reportsTableBody.insertRow();
+            row.innerHTML = `
+                <td>${report.id.substring(0, 5)}...</td>
+                <td>${report.userName || 'N/A'}</td>
+                <td>${report.wasteType || 'N/A'}</td>
+                <td>${report.description.substring(0, 50)}...</td>
+                <td>Lat: ${report.latitude}, Lon: ${report.longitude}</td>
+                <td><span class="status-badge status-${report.status.toLowerCase()}">${report.status}</span></td>
+                <td>${report.timestamp ? new Date(report.timestamp.toDate()).toLocaleDateString() : 'N/A'}</td>
+                <td>${report.approvedByCollectorName || 'N/A'}</td>
+                <td>
+                    <button class="action-button" onclick="viewReportDetails('${report.id}')">View</button>
+                    <button class="action-button red" onclick="deleteReport('${report.id}')">Delete</button>
+                </td>
+            `;
+        }
+
+        async function viewReportDetails(reportId) {
+            // For a full implementation, you might open a modal or navigate to a detail page
+            showMessage('info', `Viewing details for report ID: ${reportId}. (Full details would be shown in a modal/new page).`, true);
+            const reportRef = doc(db, `artifacts/${appId}/public/data/wasteReports`, reportId);
+            try {
+                const docSnap = await getDoc(reportRef);
+                if (docSnap.exists()) {
+                    console.log("Full Report Data:", docSnap.data());
+                    const report = docSnap.data();
+                    let details = `Report ID: ${reportId}\n`;
+                    details += `User: ${report.userName}\n`;
+                    details += `Waste Type: ${report.wasteType}\n`;
+                    details += `Description: ${report.description}\n`;
+                    details += `Location: Lat ${report.latitude}, Lon ${report.longitude}\n`;
+                    details += `Status: ${report.status}\n`;
+                    details += `Reported: ${report.timestamp ? new Date(report.timestamp.toDate()).toLocaleString() : 'N/A'}\n`;
+                    if (report.approvedByCollectorName) {
+                        details += `Approved By: ${report.approvedByCollectorName}\n`;
+                        details += `Approved On: ${report.approvedTimestamp ? new Date(report.approvedTimestamp.toDate()).toLocaleString() : 'N/A'}\n`;
+                    }
+                    if (report.collectionTimestamp) {
+                        details += `Collected On: ${report.collectionTimestamp ? new Date(report.collectionTimestamp.toDate()).toLocaleString() : 'N/A'}\n`;
+                    }
+                    if (report.imageURL) {
+                        details += `Image: ${report.imageURL}\n`;
+                    }
+                    showMessage('info', details, false); // Display in message box for demo
+                } else {
+                    showMessage('error', 'Report not found.', true);
+                }
+            } catch (e) {
+                console.error("Error viewing report details:", e);
+                showMessage('error', 'Failed to retrieve report details.', true);
+            }
+        }
+
+        async function deleteReport(reportId) {
+            if (!db) return;
+            if (!confirm('Are you sure you want to delete this waste report?')) return; // Use custom modal instead of confirm
+            try {
+                await deleteDoc(doc(db, `artifacts/${appId}/public/data/wasteReports`, reportId));
+                showMessage('success', 'Waste report deleted successfully!', true);
+            } catch (e) {
+                console.error("Error deleting report:", e);
+                showMessage('error', 'Failed to delete report: ' + e.message, true);
+            }
+        }
+
+        // Expose functions to global scope for onclick attributes
+        window.viewReportDetails = viewReportDetails;
+        window.deleteReport = deleteReport;
+
+        // --- Manage Users Functions (New) ---
+        function listenForUsers() {
+            if (!db) return;
+
+            const q = query(collection(db, `artifacts/${appId}/public/data/registeredUsers`)); // Assuming users are stored here
+
+            onSnapshot(q, (snapshot) => {
+                usersTableBody.innerHTML = ''; // Clear existing
+                if (snapshot.empty) {
+                    usersTableBody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-4">No registered users to display.</td></tr>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const user = { id: doc.id, ...doc.data() };
+                    renderUserRow(user);
+                });
+            }, (error) => console.error("Error fetching users:", error));
+        }
+
+        function renderUserRow(user) {
+            const row = usersTableBody.insertRow();
+            row.innerHTML = `
+                <td>${user.id.substring(0, 5)}...</td>
+                <td>${user.userName || 'N/A'}</td>
+                <td>${user.userEmail || 'N/A'}</td>
+                <td>${user.userAddress || 'N/A'}</td>
+                <td><span class="status-badge status-${user.status?.toLowerCase() || 'active'}">${user.status || 'Active'}</span></td>
+                <td>${user.joinedDate ? new Date(user.joinedDate.toDate()).toLocaleDateString() : 'N/A'}</td>
+                <td>
+                    <button class="action-button" onclick="viewUserDetails('${user.id}')">View</button>
+                    <button class="action-button red" onclick="toggleUserStatus('${user.id}', '${user.status === 'Active' ? 'Inactive' : 'Active'}')">${user.status === 'Active' ? 'Deactivate' : 'Activate'}</button>
+                </td>
+            `;
+        }
+
+        async function viewUserDetails(userId) {
+            showMessage('info', `Viewing details for user ID: ${userId}. (Full details would be shown in a modal/new page).`, true);
+            const userRef = doc(db, `artifacts/${appId}/public/data/registeredUsers`, userId);
+            try {
+                const docSnap = await getDoc(userRef);
+                if (docSnap.exists()) {
+                    console.log("Full User Data:", docSnap.data());
+                    const user = docSnap.data();
+                    let details = `User ID: ${userId}\n`;
+                    details += `Name: ${user.userName}\n`;
+                    details += `Email: ${user.userEmail}\n`;
+                    details += `Address: ${user.userAddress}\n`;
+                    details += `Status: ${user.status}\n`;
+                    details += `Joined: ${user.joinedDate ? new Date(user.joinedDate.toDate()).toLocaleString() : 'N/A'}\n`;
+                    showMessage('info', details, false);
+                } else {
+                    showMessage('error', 'User not found.', true);
+                }
+            } catch (e) {
+                console.error("Error viewing user details:", e);
+                showMessage('error', 'Failed to retrieve user details.', true);
+            }
+        }
+
+        async function toggleUserStatus(userId, newStatus) {
+            if (!db) return;
+            if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} this user?`)) return;
+            try {
+                await updateDoc(doc(db, `artifacts/${appId}/public/data/registeredUsers`, userId), {
+                    status: newStatus,
+                    lastStatusChange: serverTimestamp()
+                });
+                showMessage('success', `User status updated to ${newStatus} successfully!`, true);
+            } catch (e) {
+                console.error("Error updating user status:", e);
+                showMessage('error', 'Failed to update user status: ' + e.message, true);
+            }
+        }
+
+        // Expose functions to global scope
+        window.viewUserDetails = viewUserDetails;
+        window.toggleUserStatus = toggleUserStatus;
+
+        // --- Manage Collectors Functions (New) ---
+        function listenForCollectors() {
+            if (!db) return;
+
+            const q = query(collection(db, `artifacts/${appId}/public/data/registeredCollectors`)); // Assuming collectors are stored here
+
+            onSnapshot(q, (snapshot) => {
+                collectorsTableBody.innerHTML = ''; // Clear existing
+                if (snapshot.empty) {
+                    collectorsTableBody.innerHTML = '<tr><td colspan="7" class="text-center text-gray-500 py-4">No registered collectors to display.</td></tr>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const collector = { id: doc.id, ...doc.data() };
+                    renderCollectorRow(collector);
+                });
+            }, (error) => console.error("Error fetching collectors:", error));
+        }
+
+        function renderCollectorRow(collector) {
+            const row = collectorsTableBody.insertRow();
+            row.innerHTML = `
+                <td>${collector.id.substring(0, 5)}...</td>
+                <td>${collector.collectorName || 'N/A'}</td>
+                <td>${collector.collectorEmail || 'N/A'}</td>
+                <td>${collector.nicNumber || 'N/A'}</td>
+                <td><span class="status-badge status-${collector.status?.toLowerCase() || 'active'}">${collector.status || 'Active'}</span></td>
+                <td>${collector.joinedDate ? new Date(collector.joinedDate.toDate()).toLocaleDateString() : 'N/A'}</td>
+                <td>
+                    <button class="action-button" onclick="viewCollectorDetails('${collector.id}')">View</button>
+                    <button class="action-button red" onclick="toggleCollectorStatus('${collector.id}', '${collector.status === 'Active' ? 'Inactive' : 'Active'}')">${collector.status === 'Active' ? 'Deactivate' : 'Activate'}</button>
+                </td>
+            `;
+        }
+
+        async function viewCollectorDetails(collectorId) {
+            showMessage('info', `Viewing details for collector ID: ${collectorId}. (Full details would be shown in a modal/new page).`, true);
+            const collectorRef = doc(db, `artifacts/${appId}/public/data/registeredCollectors`, collectorId);
+            try {
+                const docSnap = await getDoc(collectorRef);
+                if (docSnap.exists()) {
+                    console.log("Full Collector Data:", docSnap.data());
+                    const collector = docSnap.data();
+                    let details = `Collector ID: ${collectorId}\n`;
+                    details += `Name: ${collector.collectorName}\n`;
+                    details += `Email: ${collector.collectorEmail}\n`;
+                    details += `NIC: ${collector.nicNumber}\n`;
+                    details += `Status: ${collector.status}\n`;
+                    details += `Joined: ${collector.joinedDate ? new Date(collector.joinedDate.toDate()).toLocaleString() : 'N/A'}\n`;
+                    showMessage('info', details, false);
+                } else {
+                    showMessage('error', 'Collector not found.', true);
+                }
+            } catch (e) {
+                console.error("Error viewing collector details:", e);
+                showMessage('error', 'Failed to retrieve collector details.', true);
+            }
+        }
+
+        async function toggleCollectorStatus(collectorId, newStatus) {
+            if (!db) return;
+            if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} this collector?`)) return;
+            try {
+                await updateDoc(doc(db, `artifacts/${appId}/public/data/registeredCollectors`, collectorId), {
+                    status: newStatus,
+                    lastStatusChange: serverTimestamp()
+                });
+                showMessage('success', `Collector status updated to ${newStatus} successfully!`, true);
+            } catch (e) {
+                console.error("Error updating collector status:", e);
+                showMessage('error', 'Failed to update collector status: ' + e.message, true);
+            }
+        }
+
+        // Expose functions to global scope
+        window.viewCollectorDetails = viewCollectorDetails;
+        window.toggleCollectorStatus = toggleCollectorStatus;
+
+        // --- System Settings Functions (New) ---
+        const SETTINGS_DOC_ID = 'appSettings'; // A fixed ID for a single settings document
+
+        async function loadSystemSettings() {
+            if (!db) return;
+            const settingsRef = doc(db, `artifacts/${appId}/public/data/settings`, SETTINGS_DOC_ID);
+            try {
+                const docSnap = await getDoc(settingsRef);
+                if (docSnap.exists()) {
+                    const settings = docSnap.data();
+                    if (pointsPerKgInput) {
+                        pointsPerKgInput.value = settings.pointsPerKg || 10; // Default to 10 if not set
+                    }
+                } else {
+                    // If settings document doesn't exist, create it with defaults
+                    await setDoc(settingsRef, { pointsPerKg: 10, lastUpdated: serverTimestamp() });
+                    if (pointsPerKgInput) pointsPerKgInput.value = 10;
+                    console.log("Default system settings created.");
+                }
+            } catch (e) {
+                console.error("Error loading system settings:", e);
+                showMessage('error', 'Failed to load system settings.', true);
+            }
+        }
+
+        async function savePointsPerKgSetting() {
+            if (!db) return;
+            const newPointsValue = parseFloat(pointsPerKgInput.value);
+            if (isNaN(newPointsValue) || newPointsValue <= 0) {
+                showMessage('error', 'Please enter a valid positive number for points per kg.', true);
+                return;
+            }
+
+            const settingsRef = doc(db, `artifacts/${appId}/public/data/settings`, SETTINGS_DOC_ID);
+            try {
+                await updateDoc(settingsRef, {
+                    pointsPerKg: newPointsValue,
+                    lastUpdated: serverTimestamp(),
+                    updatedBy: adminName
+                });
+                showMessage('success', 'Reward points setting saved successfully!', true);
+            } catch (e) {
+                console.error("Error saving system setting:", e);
+                showMessage('error', 'Failed to save setting: ' + e.message, true);
+            }
+        }
+
+        // --- View Vehicle Tracking Functions ---
+        function listenForLiveTrackingCollectors() {
+            if (!db) return;
+
+            const q = query(
+                collection(db, `artifacts/${appId}/public/data/wasteReports`),
+                where('status', '==', 'En Route')
+            );
+
+            onSnapshot(q, (snapshot) => {
+                liveTrackingList.innerHTML = ''; // Clear existing
+                if (snapshot.empty) {
+                    liveTrackingList.innerHTML = '<p class="text-gray-500 text-center">No collectors currently en route.</p>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const report = { id: doc.id, ...doc.data() };
+                    renderLiveTrackingItem(report);
+                });
+            }, (error) => console.error("Error fetching live tracking data:", error));
+        }
+
+        function renderLiveTrackingItem(report) {
+            const itemDiv = document.createElement('div');
+            itemDiv.classList.add('p-4', 'bg-blue-50', 'rounded-lg', 'shadow-sm', 'flex', 'justify-between', 'items-center');
+            itemDiv.innerHTML = `
+                <div>
+                    <p class="font-semibold text-blue-800">${report.approvedByCollectorName || 'Unknown Collector'}</p>
+                    <p class="text-sm text-gray-600">Collecting from: ${report.userName || 'N/A'}</p>
+                    <p class="text-xs text-gray-500">Current Location: Lat ${report.collectorCurrentLatitude?.toFixed(4) || 'N/A'}, Lon ${report.collectorCurrentLongitude?.toFixed(4) || 'N/A'}</p>
+                </div>
+                <a href="vehicle_tracking.html?reportId=${report.id}&collectorLat=${report.collectorCurrentLatitude}&collectorLon=${report.collectorCurrentLongitude}&userLat=${report.latitude}&userLon=${report.longitude}"
+                   class="action-button">
+                    View Live Map
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </a>
+            `;
+            liveTrackingList.appendChild(itemDiv);
+        }
+
+        // --- Dummy Data Creation Functions (for initial testing) ---
+        // These functions are for populating Firestore with initial data if collections are empty.
+        // In a real app, users and collectors would register via their respective signup pages.
+
+        async function createDummyUser() {
+            if (!db) return;
+            try {
+                await addDoc(collection(db, `artifacts/${appId}/public/data/registeredUsers`), {
+                    userName: 'John Doe',
+                    userEmail: 'john.doe@example.com',
+                    userAddress: '123 Main St, Cityville',
+                    status: 'Active',
+                    joinedDate: serverTimestamp()
+                });
+                console.log("Dummy user added.");
+            } catch (e) {
+                console.error("Error adding dummy user:", e);
+            }
+        }
+
+        async function createDummyCollector() {
+            if (!db) return;
+            try {
+                await addDoc(collection(db, `artifacts/${appId}/public/data/registeredCollectors`), {
+                    collectorName: 'Jane Smith',
+                    collectorEmail: 'jane.smith@example.com',
+                    nicNumber: '901234567V',
+                    status: 'Active',
+                    joinedDate: serverTimestamp()
+                });
+                console.log("Dummy collector added.");
+            } catch (e) {
+                console.error("Error adding dummy collector:", e);
+            }
+        }
+
+        async function createDummyComplaint() {
+             if (!db) return;
+             try {
+                 await addDoc(collection(db, `artifacts/${appId}/public/data/complaints`), {
+                     userId: 'dummyUserId123',
+                     userName: 'Test User',
+                     subject: 'Late Collection',
+                     message: 'My waste was not collected on time as scheduled. This is the second time this month.',
+                     status: 'Open',
+                     timestamp: serverTimestamp()
+                 });
+                 console.log("Dummy complaint added.");
+             } catch (e) {
+                 console.error("Error adding dummy complaint:", e);
+             }
+        }
+
+        // Uncomment these lines and run once if you need to populate dummy data for testing
+        // createDummyUser();
+        // createDummyCollector();
+        // createDummyComplaint();
+    </script>
+</body>
+</html>
